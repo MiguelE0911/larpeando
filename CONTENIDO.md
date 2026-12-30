@@ -26,6 +26,7 @@ generos: ["Género", "Otro género"]
 favoritas:
   - "Canción uno"
   - "Canción dos"
+sentimientos: ["Nostalgia", "Euforia", "Catarsis"]
 enlaces:
   spotify: "https://open.spotify.com/album/..."
   youtube: "https://music.youtube.com/playlist?list=..."
@@ -43,6 +44,7 @@ Tu comentario. Puedes usar *cursiva*, **negrita** y varios párrafos.
 - Hace falta al menos un enlace. El de Spotify tiene que ser de un **álbum**, porque de él sale el reproductor.
 - `pais` es el código de dos letras del país de origen (`CL`, `US`, `GB`, `PR`…). El nombre y la bandera salen solos. Para varios países: `pais: [CL, US]`. Es opcional. Lista de códigos: <https://es.wikipedia.org/wiki/ISO_3166-1_alfa-2>.
 - Si aún no tienes favoritas o comentario, déjalos vacíos: esa sección no se muestra.
+- `sentimientos` son hasta 10 palabras sobre lo que provoca el álbum. **El orden decide el tamaño**: la primera es la más grande. La traducción al inglés está en `src/i18n/feelings.ts`; si usas una palabra nueva, agrégala ahí.
 - `color` es el del lomo y el disco. Si no lo pones, se calcula de la portada.
 
 ## 2. `en.md` (opcional)

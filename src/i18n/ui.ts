@@ -3,7 +3,7 @@ export type Locale = 'es' | 'en';
 export const ui = {
   es: {
     description: (year: string) => `Los álbumes de ${year} que más resonaron en mí, en cuenta regresiva.`,
-    intro: (n: number) => `El año quedó en un recuerdo, pero su música vivirá para la eternidad. ${n} discos del '26 para mi 2026.`,
+    intro: (n: number) => `El año se esfumó en un abrir y cerrar de ojos, pero su música me seguirá acompañando durante mi viaje a la sordera. ${n} discos del '26 para mi 2026.`,
     demo: 'Contenido de ejemplo: estos álbumes no existen.',
     skip: 'Saltar al top',
     nav: 'Secciones',
@@ -16,6 +16,7 @@ export const ui = {
     close: 'Cerrar',
     cover: (title: string, artist: string) => `Portada de ${title}, de ${artist}`,
     comment: 'Mi comentario',
+    feelings: 'Si tuviera que describirlo en una palabra',
     onlySpanish: '',
     favorites: 'Canciones favoritas',
     listen: 'Escuchar',
@@ -66,7 +67,7 @@ export const ui = {
   },
   en: {
     description: (year: string) => `My favourite albums of ${year}, counted down.`,
-    intro: (n: number) => `The year has faded into a memory, but its music will live on for eternity. ${n} records from '26 for my 2026.`,
+    intro: (n: number) => `The year slipped by in the blink of an eye, but its music will keep me company on my journey to deafness. ${n} records from '26 for my 2026.`,
     demo: 'Sample content: these albums don’t exist.',
     skip: 'Skip to the list',
     nav: 'Sections',
@@ -79,6 +80,7 @@ export const ui = {
     close: 'Close',
     cover: (title: string, artist: string) => `Cover of ${title} by ${artist}`,
     comment: 'My take',
+    feelings: 'If I had to describe it in one word',
     onlySpanish: 'Only available in Spanish',
     favorites: 'Favourite tracks',
     listen: 'Listen',

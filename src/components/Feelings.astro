@@ -1,0 +1,21 @@
+---
+import { feelings, type Feeling } from '../i18n/feelings';
+import { ui, type Locale } from '../i18n/ui';
+
+interface Props {
+  /** De mayor a menor peso: la posición decide el tamaño. */
+  words: Feeling[];
+  locale: Locale;
+}
+const { words, locale } = Astro.props;
+const texts = words.map((word) => (locale === 'en' ? feelings[word] : word));
+---
+
+<section>
+  <h3>{ui[locale].feelings}</h3>
+  <div class="feelings">
+    <ul>
+      {texts.map((text) => <li class:list={{ long: text.length > 14, short: text.length < 10 }}>{text}</li>)}
+    </ul>
+  </div>
+</section>

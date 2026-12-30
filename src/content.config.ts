@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { isFeeling, type Feeling } from './i18n/feelings';
 import { isCountry } from './lib/countries';
 
 const link = (service: string, hosts: string[], path?: RegExp) =>
@@ -22,6 +23,10 @@ const country = z.string().refine(isCountry, {
 /** Un código, o una lista si es una colaboración entre países. */
 const countries = z.union([country.transform((code) => [code]), z.array(country)]).default([]);
 
+const feeling = z.custom<Feeling>((value) => typeof value === 'string' && isFeeling(value), {
+  error: ({ input }) => `"${String(input)}" no tiene traducción. Agrégala en src/i18n/feelings.ts.`,
+});
+
 /** Datos del álbum y comentario en español: albums/<año>/<slug>/es.md */
 const albums = defineCollection({
   loader: glob({
@@ -38,6 +43,11 @@ const albums = defineCollection({
       portada: image(),
       generos: z.array(text).min(1),
       favoritas: z.array(text).default([]),
+      sentimientos: z
+        .array(feeling)
+        .max(10, 'Son 10 sentimientos como máximo.')
+        .refine((words) => new Set(words).size === words.length, { error: 'Hay un sentimiento repetido.' })
+        .default([]),
       enlaces: z
         .strictObject({
           spotify: link('Spotify (de un álbum)', ['open.spotify.com'], /^\/(intl-[a-z]+\/)?album\/[A-Za-z0-9]{22}\/?$/).optional(),
