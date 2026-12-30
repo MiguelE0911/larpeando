@@ -7,15 +7,42 @@ interface Props {
   locale: Locale;
   /** Ruta de la página sin el idioma, para enlazar a su traducción. */
   path: string;
+  /** Secciones del año. Sin esto, como en la 404, no hay navegación. */
+  nav?: {
+    year: string;
+    current: 'top' | 'mentions' | 'yours';
+    /** Un año sin menciones no tiene Cara B. */
+    hasMentions: boolean;
+    /** Tamaño del top del visitante. */
+    max: number;
+  };
 }
-const { locale, path } = Astro.props;
+const { locale, path, nav } = Astro.props;
+const t = ui[locale];
 const other: Locale = locale === 'es' ? 'en' : 'es';
+const base = nav && `${locale === 'en' ? '/en' : ''}/${nav.year}/`;
+const links = nav
+  ? [
+      { id: 'top', href: base, text: t.navTop },
+      ...(nav.hasMentions ? [{ id: 'mentions', href: `${base}cara-b/`, text: t.navMentions }] : []),
+      { id: 'yours', href: `${base}tu-top/`, text: t.yours(nav.max) },
+    ]
+  : [];
 ---
 
 <header class="site">
   <a class="brand" href={locale === 'es' ? '/' : '/en/'}>{site.name}</a>
   <div class="tools">
-    <a href={other === 'es' ? `/${path}` : `/en/${path}`} hreflang={other} lang={other} data-language>{ui[locale].language}</a>
+    <a href={other === 'es' ? `/${path}` : `/en/${path}`} hreflang={other} lang={other} data-language>{t.language}</a>
     <ThemeToggle locale={locale} />
   </div>
+  {
+    nav && (
+      <nav class="sections" aria-label={t.nav}>
+        {links.map(({ id, href, text }) => (
+          <a href={href} aria-current={id === nav.current ? 'page' : undefined}>{text}</a>
+        ))}
+      </nav>
+    )
+  }
 </header>

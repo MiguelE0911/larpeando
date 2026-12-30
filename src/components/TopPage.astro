@@ -1,7 +1,7 @@
 ---
 import { site } from '../config/site';
 import { ui, type Locale } from '../i18n/ui';
-import { getTop } from '../lib/tops';
+import { getTop, picksMax } from '../lib/tops';
 import Album from './Album.astro';
 import AlbumDialog from './AlbumDialog.astro';
 import FlipToB from './FlipToB.astro';
@@ -23,7 +23,7 @@ const css = albums.map((a) => `[data-color="${a.slug}"]{--c:${a.color};--ink:${a
 
 <Layout locale={locale} title={`${site.name} ${year}`} description={t.description(year)} noindex={demo} css={css} path={`${year}/`} image={`/og/${year}.png`}>
   <a class="skip" href="#top">{t.skip}</a>
-  <Header locale={locale} path={`${year}/`} />
+  <Header locale={locale} path={`${year}/`} nav={{ year, current: 'top', hasMentions: mentions.length > 0, max: picksMax(albums.length) }} />
 
   <main data-year={year}>
     <div class="intro">

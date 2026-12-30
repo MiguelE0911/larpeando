@@ -26,6 +26,9 @@ export interface Top {
 /** Identificador corto para compartir por enlace. No cambia aunque cambie el orden del top. */
 export const shareCode = (slug: string) => createHash('sha256').update(slug).digest('hex').slice(0, 5);
 
+/** Cuántos discos elige el visitante para su top. */
+export const picksMax = (total: number) => Math.min(5, total);
+
 const hasText = (entry: { body?: string | undefined }) => Boolean(entry.body?.trim());
 
 export async function getYears(): Promise<string[]> {
