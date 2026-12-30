@@ -80,6 +80,10 @@ Sin `menciones`, la Cara B no existe y el top termina en el #1.
 
 `npm run dev` para verlo y `npm run build` para validarlo. Si falta un dato o un enlace es incorrecto, el build se detiene e indica el archivo.
 
+## 6. Imagen para compartir
+
+Cuando el top esté cerrado, ejecuta `npm run images`. Genera `public/og/<año>.png`, la que se ve al pegar el enlace en redes, con los colores de tus portadas. No revela ningún álbum.
+
 ## Alternativa: pasar todo en un txt o md
 
 Un solo archivo con este formato, en orden, y las portadas en una carpeta aparte:

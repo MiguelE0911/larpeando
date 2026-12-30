@@ -1,0 +1,36 @@
+---
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import Layout from '../components/Layout.astro';
+import { site } from '../config/site';
+import { ui, type Locale } from '../i18n/ui';
+
+// Hay una sola página 404 para toda la web, así que habla los dos idiomas.
+const languages: [Locale, string][] = [
+  ['es', '/'],
+  ['en', '/en/'],
+];
+---
+
+<Layout locale="es" title={`404 · ${site.name}`} description={ui.es.lost} noindex={true}>
+  <Header locale="es" path="" />
+  <main class="lost">
+    <h1>404</h1>
+    <div class="lost-sleeve" aria-hidden="true"></div>
+    <div>
+      {
+        languages.map(([locale, home]) => (
+          <p lang={locale}>
+            {ui[locale].lost}{' '}
+            <a href={home}>{ui[locale].lostBack}</a>
+          </p>
+        ))
+      }
+    </div>
+  </main>
+  <Footer locale="es" />
+  <script>
+    import { setupTheme } from '../scripts/theme';
+    setupTheme();
+  </script>
+</Layout>

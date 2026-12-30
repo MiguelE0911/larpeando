@@ -20,7 +20,7 @@ const { albums, demo, mentions } = await getTop(year, locale);
 const css = albums.map((a) => `[data-color="${a.slug}"]{--c:${a.color};--ink:${a.ink}}`).join('');
 ---
 
-<Layout locale={locale} title={`${site.name} ${year}`} description={t.description(year)} noindex={demo} css={css}>
+<Layout locale={locale} title={`${site.name} ${year}`} description={t.description(year)} noindex={demo} css={css} path={`${year}/`} image={`/og/${year}.png`}>
   <a class="skip" href="#top">{t.skip}</a>
   <Header locale={locale} path={`${year}/`} />
 
