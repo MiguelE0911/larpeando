@@ -1,11 +1,11 @@
 ---
 titulo: "Femme Fatale Vol. 2"
 artista: "Mon Laferte"
-pais: CL
+pais: [CL, MX]
 lanzamiento: 2026-06-12
 portada: ./cover.jpg
-generos: ["Pop latino"]
-favoritas: []
+generos: ["Pop latino", "Dream Pop", "Pop Soul"]
+favoritas: ["A Pesar De Ti y De Mi","No Le Regales Tu Corazón","Quién Soy Yo Cuando No Estoy Contigo"]
 enlaces:
   spotify: "https://open.spotify.com/album/29L7pXN58eLAlfhaAquyXh"
   youtube: "https://music.youtube.com/playlist?list=OLAK5uy_k7gplY6C11Yqi6YT3AzoeHckaOHKrReM8"

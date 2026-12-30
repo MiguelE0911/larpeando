@@ -4,8 +4,8 @@ artista: "AKRIILA"
 pais: CL
 lanzamiento: 2026-09-03
 portada: ./cover.jpg
-generos: ["Música latina"]
-favoritas: []
+generos: ["Indie Rock", "Electro Pop", "Nugaze"]
+favoritas: ["this room could be heaven.","lucy","thank you, music!"]
 enlaces:
   spotify: "https://open.spotify.com/album/3VcleF9EbQ0tBFsVCWeB6Y"
   youtube: "https://music.youtube.com/browse/MPREb_b5NOQDzIc5G"

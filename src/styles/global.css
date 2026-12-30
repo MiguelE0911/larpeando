@@ -164,7 +164,7 @@ h1, h2, h3 { line-height: 1.02; text-wrap: balance; overflow-wrap: break-word; }
 .comment > * + * { margin-top: 1em; }
 .note { color: var(--muted); font-size: 0.9375rem; }
 .note + .comment { margin-top: 0.5rem; }
-.favorites li { padding: 0.6rem 0; border-top: 1px solid var(--line); }
+.favorites li { overflow-wrap: anywhere; padding: 0.6rem 0; border-top: 1px solid var(--line); }
 .favorites li:last-child { border-bottom: 1px solid var(--line); }
 .links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .links a { display: block; padding: 0.65rem 1rem; border: 1px solid var(--fg); border-radius: 2px; text-decoration: none; font-weight: 600; }
