@@ -151,6 +151,16 @@ test('el tema se cambia y se recuerda', async ({ page }) => {
   expect(await background()).toBe('rgb(28, 28, 28)');
 });
 
+test('tocar no deja el resaltado azul del navegador', async ({ page }) => {
+  for (const path of ['/', '/2026/cara-b/']) {
+    await page.goto(path);
+    const colors = await page
+      .locator('a, button')
+      .evaluateAll((els) => [...new Set(els.map((el) => getComputedStyle(el).getPropertyValue('-webkit-tap-highlight-color')))]);
+    expect(colors).toEqual(['rgba(0, 0, 0, 0)']);
+  }
+});
+
 test('versión en inglés', async ({ page }) => {
   await page.goto('/');
   await page.locator('[data-language]').click();
