@@ -1,0 +1,84 @@
+# Cómo agregar álbumes
+
+Cada álbum es una carpeta. El orden del top vive aparte, en un solo archivo.
+
+```
+src/content/
+  tops/2026.yaml              el orden, del #1 al último
+  albums/2026/<slug>/
+    es.md                     datos y comentario en español
+    en.md                     comentario en inglés (opcional)
+    cover.jpg                 portada cuadrada, mejor de 1200 px o más
+```
+
+`<slug>` es el nombre de la carpeta: minúsculas, números y guiones. Por ejemplo, `nombre-del-album`.
+
+## 1. Crear la carpeta y `es.md`
+
+```md
+---
+titulo: "Nombre del álbum"
+artista: "Nombre del artista"
+lanzamiento: 2026-03-14
+portada: ./cover.jpg
+generos: ["Género", "Otro género"]
+favoritas:
+  - "Canción uno"
+  - "Canción dos"
+enlaces:
+  spotify: "https://open.spotify.com/album/..."
+  youtube: "https://music.youtube.com/playlist?list=..."
+  appleMusic: "https://music.apple.com/..."
+# Opcionales: borra la línea si no la usas
+canciones: 12
+duracion: "43 min"
+sello: "Nombre del sello"
+color: "#c8442b"
+---
+
+Tu comentario. Puedes usar *cursiva*, **negrita** y varios párrafos.
+```
+
+- Hace falta al menos un enlace. El de Spotify tiene que ser de un **álbum**, porque de él sale el reproductor.
+- `color` es el del lomo y el disco. Si no lo pones, se calcula de la portada.
+
+## 2. `en.md` (opcional)
+
+Solo el comentario en inglés, sin datos. Si no existe, la versión inglesa muestra el comentario en español con un aviso.
+
+## 3. Ponerlo en el top
+
+En `src/content/tops/2026.yaml`, agrega el slug en su puesto. La primera línea de `orden` es el #1:
+
+```yaml
+demo: false
+orden:
+  - album-del-puesto-uno
+  - album-del-puesto-dos
+```
+
+Para reordenar, mueve la línea. Un álbum que no esté en `orden` no se publica, así que puedes tener borradores.
+
+## 4. Comprobar
+
+`npm run dev` para verlo y `npm run build` para validarlo. Si falta un dato o un enlace es incorrecto, el build se detiene e indica el archivo.
+
+## Al poner el contenido real
+
+Los álbumes actuales son **ficticios**. Borra sus carpetas de `albums/2026/` y cambia `demo` a `false`: eso quita el aviso y permite que los buscadores indexen la web.
+
+## Alternativa: pasar todo en un txt o md
+
+Un solo archivo con este formato, en orden, y las portadas en una carpeta aparte:
+
+```
+#1 Nombre del álbum - Artista
+Lanzamiento: 2026-03-14
+Géneros: Género, Otro género
+Favoritas: Canción uno, Canción dos
+Spotify: https://...
+YouTube: https://...
+Apple Music: https://...
+Comentario:
+Lo que quieras contar.
+```

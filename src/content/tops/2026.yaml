@@ -1,0 +1,13 @@
+# El orden del top: la primera línea es el #1.
+# Cómo agregar álbumes: CONTENIDO.md
+
+# true = contenido de ejemplo: muestra un aviso y evita que los buscadores lo indexen.
+demo: true
+
+orden:
+  - domingo-electrico
+  - brujula-rota
+  - clorofila
+  - sal-en-los-cables
+  - acta-numero-cuatro
+  - estatica-amable

@@ -1,0 +1,71 @@
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+const link = (service: string, hosts: string[], path?: RegExp) =>
+  z.string().refine(
+    (value) => {
+      if (!URL.canParse(value)) return false;
+      const url = new URL(value);
+      return url.protocol === 'https:' && hosts.includes(url.hostname) && (!path || path.test(url.pathname));
+    },
+    { error: `El enlace de ${service} no es válido. Debe empezar por https://${hosts[0]}/` },
+  );
+
+const text = z.string().trim().min(1);
+
+/** Datos del álbum y comentario en español: albums/<año>/<slug>/es.md */
+const albums = defineCollection({
+  loader: glob({
+    pattern: '*/*/es.md',
+    base: './src/content/albums',
+    generateId: ({ entry }) => entry.replace(/\/es\.md$/, ''),
+  }),
+  schema: ({ image }) =>
+    z.strictObject({
+      titulo: text,
+      artista: text,
+      lanzamiento: z.coerce.date(),
+      portada: image(),
+      generos: z.array(text).min(1),
+      favoritas: z.array(text).min(1),
+      enlaces: z
+        .strictObject({
+          spotify: link('Spotify (de un álbum)', ['open.spotify.com'], /^\/(intl-[a-z]+\/)?album\/[A-Za-z0-9]{22}\/?$/).optional(),
+          youtube: link('YouTube', ['music.youtube.com', 'www.youtube.com', 'youtube.com', 'youtu.be']).optional(),
+          appleMusic: link('Apple Music', ['music.apple.com']).optional(),
+        })
+        .refine((links) => Object.values(links).some(Boolean), { error: 'Hace falta al menos un enlace.' }),
+      canciones: z.number().int().positive().optional(),
+      duracion: text.optional(),
+      sello: text.optional(),
+      color: z
+        .string()
+        .regex(/^#[0-9a-f]{6}$/i, 'Usa un color como "#c8442b".')
+        .optional(),
+    }),
+});
+
+/** Comentario en inglés, opcional: albums/<año>/<slug>/en.md */
+const comments = defineCollection({
+  loader: glob({
+    pattern: '*/*/en.md',
+    base: './src/content/albums',
+    generateId: ({ entry }) => entry.replace(/\/en\.md$/, ''),
+  }),
+  schema: z.strictObject({}),
+});
+
+/** Orden del top: tops/<año>.yaml */
+const tops = defineCollection({
+  loader: glob({ pattern: '*.yaml', base: './src/content/tops' }),
+  schema: z.strictObject({
+    demo: z.boolean().default(false),
+    orden: z
+      .array(z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'El slug solo admite minúsculas, números y guiones.'))
+      .min(1)
+      .refine((slugs) => new Set(slugs).size === slugs.length, { error: 'Hay un álbum repetido en el orden.' }),
+  }),
+});
+
+export const collections = { albums, comments, tops };
