@@ -161,6 +161,31 @@ test('tocar no deja el resaltado azul del navegador', async ({ page }) => {
   }
 });
 
+for (const path of ['/2026/', '/en/2026/']) {
+  test(`cada detalle muestra diez sentimientos que caben en su cuadro: ${path}`, async ({ page }) => {
+    for (const width of [320, 1440]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(path);
+      await page.evaluate(() => document.fonts.ready);
+      const boxes = await page.evaluate(() =>
+        [...document.querySelectorAll<HTMLDialogElement>('dialog[data-dialog]')].map((dialog) => {
+          dialog.showModal();
+          const box = dialog.querySelector('.feelings')!.getBoundingClientRect();
+          const words = [...dialog.querySelectorAll<HTMLElement>('.feelings li')];
+          const sizes = words.map((word) => parseFloat(getComputedStyle(word).fontSize));
+          const outside = words.filter((word) => {
+            const { left, right } = word.getBoundingClientRect();
+            return left < box.left || right > box.right;
+          });
+          dialog.close();
+          return { count: words.length, outside: outside.map((word) => word.textContent), firstIsLargest: sizes.slice(1).every((size) => size < sizes[0]!) };
+        }),
+      );
+      expect(boxes).toEqual(Array(16).fill({ count: 10, outside: [], firstIsLargest: true }));
+    }
+  });
+}
+
 test('versión en inglés', async ({ page }) => {
   await page.goto('/');
   await page.locator('[data-language]').click();

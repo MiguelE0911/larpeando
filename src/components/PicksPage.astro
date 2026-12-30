@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import { site } from '../config/site';
 import { ui, type Locale } from '../i18n/ui';
-import { getTop, picksMax, shareCode } from '../lib/tops';
+import { getPickables, getTop, picksMax } from '../lib/tops';
 import Footer from './Footer.astro';
 import Header from './Header.astro';
 import Layout from './Layout.astro';
@@ -13,11 +13,12 @@ interface Props {
 }
 const { locale, year } = Astro.props;
 const t = ui[locale];
-const { albums, demo, mentions } = await getTop(year, locale);
-const ranked = [...albums].reverse();
-const max = picksMax(ranked.length);
+const top = await getTop(year, locale);
+const { albums, demo, mentions } = top;
+const records = await getPickables(top);
+const max = picksMax(albums.length);
 const base = `${locale === 'en' ? '/en' : ''}/${year}/`;
-const css = ranked.map((a) => `[data-color="${a.slug}"]{--c:${a.color};--ink:${a.ink}}`).join('');
+const css = records.map((a) => `[data-color="${a.code}"]{--c:${a.color};--ink:${a.ink}}`).join('');
 ---
 
 <Layout
@@ -47,19 +48,19 @@ const css = ranked.map((a) => `[data-color="${a.slug}"]{--c:${a.color};--ink:${a
 
     <ul class="wall only-edit" aria-label={t.wall}>
       {
-        ranked.map(({ slug, data }) => (
+        records.map(({ code, title, artist, cover }) => (
           <li>
             <button
               type="button"
-              data-code={shareCode(slug)}
-              data-color={slug}
-              data-title={data.titulo}
-              data-artist={data.artista}
+              data-code={code}
+              data-color={code}
+              data-title={title}
+              data-artist={artist}
               aria-pressed="false"
-              aria-label={`${data.titulo}, ${data.artista}`}
+              aria-label={`${title}, ${artist}`}
             >
               <span class="wall-cover">
-                <Image src={data.portada} alt="" width={320} widths={[120, 200, 320, 640]} sizes="(min-width: 60rem) 11rem, 22vw" quality={78} />
+                <Image src={cover} alt="" width={320} widths={[120, 200, 320, 640]} sizes="(min-width: 60rem) 11rem, 22vw" quality={78} />
               </span>
             </button>
           </li>

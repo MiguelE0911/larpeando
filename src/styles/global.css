@@ -192,6 +192,25 @@ h1, h2, h3 { line-height: 1.02; text-wrap: balance; overflow-wrap: break-word; }
 .comment > * + * { margin-top: 1em; }
 .note { color: var(--muted); font-size: 0.9375rem; }
 .note + .comment { margin-top: 0.5rem; }
+/* Cuadro de sentimientos: el puesto en la lista decide el tamaño, y order reparte las grandes entre las pequeñas. */
+.feelings { container-type: inline-size; padding: 1.5rem 1rem; background: var(--c); color: var(--ink); border-radius: 2px; }
+.feelings ul { display: flex; flex-wrap: wrap; justify-content: space-evenly; align-items: center; gap: 0.7rem 1.1rem; }
+.feelings li { font-size: max(0.95rem, 3.6cqi); font-weight: 500; line-height: 1.05; white-space: nowrap; }
+.feelings li:nth-child(-n + 6) { font-size: max(1.2rem, 5cqi); font-weight: 600; letter-spacing: -0.02em; }
+.feelings li:nth-child(-n + 3) { font-size: max(1.45rem, 7cqi); font-weight: 700; letter-spacing: -0.03em; }
+.feelings li:first-child { font-size: 11cqi; font-weight: 800; font-stretch: 112%; letter-spacing: -0.05em; }
+.feelings li.short:first-child { font-size: 15cqi; font-stretch: 125%; }
+.feelings li.long:first-child { font-stretch: 80%; letter-spacing: -0.03em; }
+.feelings li:nth-child(7) { order: 1; }
+.feelings li:nth-child(2) { order: 2; }
+.feelings li:nth-child(4) { order: 3; }
+.feelings li:nth-child(8) { order: 4; }
+.feelings li:nth-child(1) { order: 5; }
+.feelings li:nth-child(9) { order: 6; }
+.feelings li:nth-child(5) { order: 7; }
+.feelings li:nth-child(3) { order: 8; }
+.feelings li:nth-child(6) { order: 9; }
+.feelings li:nth-child(10) { order: 10; }
 .favorites li { overflow-wrap: anywhere; padding: 0.6rem 0; border-top: 1px solid var(--line); }
 .favorites li:last-child { border-bottom: 1px solid var(--line); }
 .links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
@@ -232,6 +251,8 @@ h1, h2, h3 { line-height: 1.02; text-wrap: balance; overflow-wrap: break-word; }
 .mentions { padding-inline: var(--gutter); }
 .mentions li { display: grid; align-content: center; justify-items: start; min-height: 46svh; padding-block: 1.5rem; color: var(--muted); transition: color 0.3s; }
 .mentions li.playing { color: var(--fg); }
+.mention-cover { width: 5rem; aspect-ratio: 1; object-fit: cover; margin-bottom: 1rem; border-radius: 2px; box-shadow: 0 0.4rem 0.8rem -0.4rem rgb(0 0 0 / 0.45); opacity: 0.5; transition: opacity 0.3s; }
+.playing .mention-cover { opacity: 1; }
 .mentions h2 { font-size: clamp(1.5rem, 9.2vw, 2.75rem); font-weight: 800; font-stretch: 110%; letter-spacing: -0.04em; max-width: 100%; }
 .mentions .artist { margin-top: 0.6rem; }
 .genres { margin-top: 0.35rem; }
@@ -347,6 +368,7 @@ footer a { color: var(--fg); font-weight: 600; }
   .side-b-intro p { font-size: 1.375rem; }
   .mentions { padding-right: 2rem; padding-bottom: 25svh; }
   .mentions li { min-height: 50svh; }
+  .mention-cover { width: 7rem; margin-bottom: 1.5rem; }
   .mentions h2 { font-size: clamp(2.25rem, 3.8vw, 4.25rem); }
   .turntable { top: 0; bottom: auto; width: calc(var(--disc) * 1.18 + 4vw); height: 100svh; background: none; }
   .platter { left: 0; top: 50%; width: var(--disc); margin: calc(var(--disc) / -2) 0 0; }

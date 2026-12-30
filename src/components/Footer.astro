@@ -7,5 +7,8 @@ const t = ui[locale];
 
 <footer>
   <p>{t.disclaimer}</p>
-  <p>{t.credit}{' '}<a href={site.github} target="_blank" rel="noopener noreferrer me">{site.author}<span class="sr-only">{` ${t.newTab}`}</span></a></p>
+  <p>
+    {t.credit}{' '}<a href={site.github} target="_blank" rel="noopener noreferrer me">{site.author}<span class="sr-only">{` ${t.newTab}`}</span></a>
+    {' · '}<a href={site.spotify} target="_blank" rel="noopener noreferrer me">Spotify<span class="sr-only">{` ${t.newTab}`}</span></a>
+  </p>
 </footer>

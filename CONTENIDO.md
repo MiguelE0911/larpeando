@@ -26,6 +26,7 @@ generos: ["Género", "Otro género"]
 favoritas:
   - "Canción uno"
   - "Canción dos"
+sentimientos: ["Nostalgia", "Euforia", "Catarsis"]
 enlaces:
   spotify: "https://open.spotify.com/album/..."
   youtube: "https://music.youtube.com/playlist?list=..."
@@ -43,6 +44,7 @@ Tu comentario. Puedes usar *cursiva*, **negrita** y varios párrafos.
 - Hace falta al menos un enlace. El de Spotify tiene que ser de un **álbum**, porque de él sale el reproductor.
 - `pais` es el código de dos letras del país de origen (`CL`, `US`, `GB`, `PR`…). El nombre y la bandera salen solos. Para varios países: `pais: [CL, US]`. Es opcional. Lista de códigos: <https://es.wikipedia.org/wiki/ISO_3166-1_alfa-2>.
 - Si aún no tienes favoritas o comentario, déjalos vacíos: esa sección no se muestra.
+- `sentimientos` son hasta 10 palabras sobre lo que provoca el álbum. **El orden decide el tamaño**: la primera es la más grande. La traducción al inglés está en `src/i18n/feelings.ts`; si usas una palabra nueva, agrégala ahí.
 - `color` es el del lomo y el disco. Si no lo pones, se calcula de la portada.
 
 ## 2. `en.md` (opcional)
@@ -64,11 +66,12 @@ Para reordenar, mueve la línea. Un álbum que no esté en `orden` no se publica
 
 ## 4. Menciones especiales (opcional)
 
-Van en el mismo `2026.yaml`, en `menciones`, y salen en la Cara B sin número. No necesitan carpeta ni portada:
+Van en el mismo `2026.yaml`, en `menciones`, y salen en la Cara B sin número. No necesitan carpeta. La portada es opcional: una imagen cuadrada en `src/content/tops/<año>/`, que se muestra en pequeño. Con portada, el disco también se puede elegir en «Tu top 5»; si después cambias su título o artista, desaparece de los tops ya guardados o compartidos:
 
 ```yaml
 menciones:
   - titulo: "Nombre del álbum"
+    portada: ./2026/nombre-del-album.jpg
     artista: "Nombre del artista"
     pais: CL
     generos: ["Género"]

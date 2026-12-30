@@ -6,6 +6,7 @@ lanzamiento: 2026-04-22
 portada: ./cover.jpg
 generos: ["Midwest Emo", "Post-Hardcore"]
 favoritas: ["Raúl Ducci Claro","GTA Santiago","Diversión Tipo 3"]
+sentimientos: ["Carencia", "Desamparo", "Desasosiego", "Sensibilidad", "Honestidad", "Contemplación", "Deseo", "Añoranza", "Introspección", "Melancolía"]
 enlaces:
   spotify: "https://open.spotify.com/album/3BuKkPfehxDul58gK9K1Fo"
   youtube: "https://music.youtube.com/playlist?list=OLAK5uy_mVOYqstcynhqqjN_6IjuOnn0kkfozOmWk"
