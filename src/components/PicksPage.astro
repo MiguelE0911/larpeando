@@ -31,13 +31,16 @@ const css = ranked.map((a) => `[data-color="${a.slug}"]{--c:${a.color};--ink:${a
 >
   <Header locale={locale} path={`${year}/tu-top/`} />
 
-  <main class="picks" data-picks data-mode="edit" data-year={year} data-max={max} data-full={t.picksFull(max)} data-copied={t.picksCopied}>
+  <main class="picks" data-picks data-mode="edit" data-year={year} data-max={max} data-full={t.picksFull(max)} data-copied={t.picksCopied} data-heading={t.picksHeading(max)} data-address={Astro.site!.host} data-saved={t.picksSaved} data-capture-error={t.picksCaptureError}>
     <div class="picks-side">
       <h1><span class="only-edit">{t.yours(max)}</span><span class="only-shared">{t.sharedTop(max)}</span></h1>
       <p class="only-edit">{t.picksIntro}</p>
       <ol class="picks-list" data-list></ol>
       <p class="note" data-hint data-one={t.picksMissingOne} data-many={t.picksMissing} hidden></p>
-      <button class="share" type="button" data-share hidden>{t.picksShare}</button>
+      <div class="picks-actions" data-actions hidden>
+        <button class="share" type="button" data-capture>{t.picksCapture}</button>
+        <button class="share outline" type="button" data-share>{t.picksShare}</button>
+      </div>
       <p class="picks-status" role="status" data-status></p>
       <p class="only-shared"><a class="share" href={`${base}tu-top/`}>{t.picksOwn}</a></p>
     </div>
@@ -56,7 +59,7 @@ const css = ranked.map((a) => `[data-color="${a.slug}"]{--c:${a.color};--ink:${a
               aria-label={`${data.titulo}, ${data.artista}`}
             >
               <span class="wall-cover">
-                <Image src={data.portada} alt="" width={320} widths={[120, 200, 320, 480]} sizes="(min-width: 60rem) 11rem, 22vw" quality={78} />
+                <Image src={data.portada} alt="" width={320} widths={[120, 200, 320, 640]} sizes="(min-width: 60rem) 11rem, 22vw" quality={78} />
               </span>
             </button>
           </li>

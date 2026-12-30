@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test as base, type Page } from '@playwright/test';
 
@@ -90,6 +91,40 @@ test('el enlace compartido muestra ese top sin tocar el propio', async ({ page, 
   await page.locator('a.share').click();
   await expect(page.locator('.wall')).toBeVisible();
   expect(await titles(page)).toEqual([]);
+});
+
+test('la captura se comparte en el móvil y se descarga en el ordenador', async ({ page, isMobile }) => {
+  if (isMobile) {
+    await page.addInitScript(() => {
+      Object.assign(navigator, {
+        canShare: () => true,
+        share: async ({ files }: { files: File[] }) => {
+          const bytes = new Uint8Array(await files[0]!.arrayBuffer());
+          (window as unknown as { shared: unknown }).shared = { name: files[0]!.name, header: [...bytes.slice(0, 24)] };
+        },
+      });
+    });
+  }
+  await page.goto(url);
+  await expect(page.locator('[data-capture]')).toBeHidden();
+  await pick(page, 0, 4, 8, 12, 15);
+
+  let name: string;
+  let header: Buffer;
+  if (isMobile) {
+    await page.locator('[data-capture]').click();
+    const shared = await page.waitForFunction(() => (window as unknown as { shared?: { name: string; header: number[] } }).shared);
+    const value = (await shared.jsonValue())!;
+    name = value.name;
+    header = Buffer.from(value.header);
+  } else {
+    const [download] = await Promise.all([page.waitForEvent('download'), page.locator('[data-capture]').click()]);
+    name = download.suggestedFilename();
+    header = readFileSync(await download.path());
+    await expect(page.locator('[data-status]')).toHaveText('Captura descargada.');
+  }
+  expect(name).toBe('top-5-2026.png');
+  expect([header.readUInt32BE(16), header.readUInt32BE(20)]).toEqual([1080, 1350]);
 });
 
 test('datos manipulados en el enlace o en el navegador se descartan', async ({ page }) => {

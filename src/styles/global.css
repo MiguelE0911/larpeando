@@ -270,7 +270,9 @@ h1, h2, h3 { line-height: 1.02; text-wrap: balance; overflow-wrap: break-word; }
 .picks[data-mode='shared'] .pick-text > span { white-space: normal; }
 .picks[data-mode='shared'] .pick-title { font-size: 1.25rem; }
 .share { display: inline-block; margin-top: 0.75rem; padding: 0.8rem 1.25rem; background: var(--fg); color: var(--bg); border-radius: 2px; font-weight: 700; text-decoration: none; }
-.share[hidden] { display: none; }
+.share.outline { background: none; color: inherit; box-shadow: inset 0 0 0 1px currentColor; }
+.picks-actions { display: flex; flex-wrap: wrap; column-gap: 0.5rem; }
+.picks-actions[hidden] { display: none; }
 .picks-status { overflow-wrap: anywhere; font-weight: 600; min-height: 1.6em; }
 .wall { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin-top: 0.75rem; }
 .wall button { display: block; width: 100%; }

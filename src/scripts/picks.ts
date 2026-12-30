@@ -1,3 +1,4 @@
+import { capture } from './capture';
 import { morph } from './morph';
 import { readList, sanitize, writeList } from './storage';
 
@@ -10,6 +11,8 @@ export function setupPicks() {
   const list = root.querySelector<HTMLOListElement>('[data-list]')!;
   const template = root.querySelector<HTMLTemplateElement>('template')!;
   const share = root.querySelector<HTMLButtonElement>('[data-share]')!;
+  const actions = root.querySelector<HTMLElement>('[data-actions]')!;
+  const captureButton = root.querySelector<HTMLButtonElement>('[data-capture]')!;
   const status = root.querySelector<HTMLElement>('[data-status]')!;
   const hint = root.querySelector<HTMLElement>('[data-hint]')!;
   const wall = [...root.querySelectorAll<HTMLButtonElement>('[data-code]')];
@@ -28,6 +31,7 @@ export function setupPicks() {
     if (language) language.hash = location.hash;
   }
 
+  const touch = () => matchMedia('(pointer: coarse)').matches;
   const say = (text: string) => (status.textContent = text);
   const rowOf = (code: string) => list.querySelector<HTMLElement>(`[data-row="${CSS.escape(code)}"]`);
 
@@ -59,9 +63,35 @@ export function setupPicks() {
     );
     for (const button of wall) button.setAttribute('aria-pressed', String(picks.includes(button.dataset.code!)));
     const missing = max - picks.length;
-    share.hidden = readOnly || missing > 0;
+    actions.hidden = readOnly || missing > 0;
+    // Se prepara por adelantado: el menú de compartir solo se abre si responde rápido al toque.
+    if (!actions.hidden) setTimeout(() => void image().catch(() => {}), 600);
     hint.hidden = readOnly || missing === 0;
     hint.textContent = (missing === 1 ? hint.dataset.one! : hint.dataset.many!).replace('{n}', String(missing));
+  };
+
+  let ready: { id: string; blob: Promise<Blob> } | null = null;
+  const image = () => {
+    const id = `${picks.join('.')}|${getComputedStyle(document.documentElement).backgroundColor}`;
+    if (ready?.id === id) return ready.blob;
+    const blob = capture({
+      heading: root.dataset.heading!,
+      address: root.dataset.address!,
+      year,
+      picks: picks.map((code) => {
+        const album = byCode.get(code)!;
+        return {
+          title: album.dataset.title!,
+          artist: album.dataset.artist!,
+          image: album.querySelector('img')!,
+          color: getComputedStyle(album).getPropertyValue('--c'),
+        };
+      }),
+    });
+    ready = { id, blob };
+    // Si falla, el siguiente intento empieza de cero.
+    blob.catch(() => (ready = null));
+    return blob;
   };
 
   const change = (update: () => void) => {
@@ -106,11 +136,35 @@ export function setupPicks() {
     }
   });
 
+  captureButton.addEventListener('click', async () => {
+    say('');
+    let file: File;
+    try {
+      file = new File([await image()], `top-${max}-${year}.png`, { type: 'image/png' });
+    } catch {
+      say(root.dataset.captureError!);
+      return;
+    }
+    if (touch() && navigator.canShare?.({ files: [file] })) {
+      try {
+        await navigator.share({ files: [file] });
+        return;
+      } catch (error) {
+        if ((error as Error).name === 'AbortError') return;
+      }
+    }
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(file);
+    link.download = file.name;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 10_000);
+    say(root.dataset.saved!);
+  });
+
   share.addEventListener('click', async () => {
     const url = new URL(location.pathname, location.origin);
     url.hash = `t=${picks.join('.')}`;
-    const touch = matchMedia('(pointer: coarse)').matches;
-    if (touch && navigator.share) {
+    if (touch() && 'share' in navigator && navigator.share) {
       try {
         await navigator.share({ title: document.title, url: url.href });
         return;
