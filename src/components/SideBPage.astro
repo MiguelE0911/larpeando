@@ -2,7 +2,7 @@
 import { site } from '../config/site';
 import { ui, type Locale } from '../i18n/ui';
 import { groove, needle } from '../lib/turntable';
-import { getTop } from '../lib/tops';
+import { getTop, picksMax } from '../lib/tops';
 import Country from './Country.astro';
 import Footer from './Footer.astro';
 import Header from './Header.astro';
@@ -33,7 +33,7 @@ const arm = needle(start.radius);
   image={`/og/${year}.png`}
 >
   <a class="skip" href="#menciones">{t.skip}</a>
-  <Header locale={locale} path={`${year}/cara-b/`} />
+  <Header locale={locale} path={`${year}/cara-b/`} nav={{ year, current: 'mentions', hasMentions: true, max: picksMax(albums.length) }} />
 
   <main class="side-b">
     <div class="side-b-text">
@@ -86,9 +86,11 @@ const arm = needle(start.radius);
   <Footer locale={locale} />
 
   <script>
+    import { setupNav } from '../scripts/nav';
     import { setupSideB } from '../scripts/side-b';
     import { setupTheme } from '../scripts/theme';
     setupTheme();
+    setupNav();
     setupSideB();
   </script>
 </Layout>

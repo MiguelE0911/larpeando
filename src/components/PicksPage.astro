@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import { site } from '../config/site';
 import { ui, type Locale } from '../i18n/ui';
-import { getTop, shareCode } from '../lib/tops';
+import { getTop, picksMax, shareCode } from '../lib/tops';
 import Footer from './Footer.astro';
 import Header from './Header.astro';
 import Layout from './Layout.astro';
@@ -13,9 +13,9 @@ interface Props {
 }
 const { locale, year } = Astro.props;
 const t = ui[locale];
-const { albums, demo } = await getTop(year, locale);
+const { albums, demo, mentions } = await getTop(year, locale);
 const ranked = [...albums].reverse();
-const max = Math.min(5, ranked.length);
+const max = picksMax(ranked.length);
 const base = `${locale === 'en' ? '/en' : ''}/${year}/`;
 const css = ranked.map((a) => `[data-color="${a.slug}"]{--c:${a.color};--ink:${a.ink}}`).join('');
 ---
@@ -29,7 +29,7 @@ const css = ranked.map((a) => `[data-color="${a.slug}"]{--c:${a.color};--ink:${a
   path={`${year}/tu-top/`}
   image={`/og/${year}.png`}
 >
-  <Header locale={locale} path={`${year}/tu-top/`} />
+  <Header locale={locale} path={`${year}/tu-top/`} nav={{ year, current: 'yours', hasMentions: mentions.length > 0, max: max }} />
 
   <main class="picks" data-picks data-mode="edit" data-year={year} data-max={max} data-full={t.picksFull(max)} data-copied={t.picksCopied} data-heading={t.picksHeading(max)} data-address={Astro.site!.host} data-saved={t.picksSaved} data-capture-error={t.picksCaptureError}>
     <div class="picks-side">
@@ -90,9 +90,11 @@ const css = ranked.map((a) => `[data-color="${a.slug}"]{--c:${a.color};--ink:${a
   <Footer locale={locale} />
 
   <script>
+    import { setupNav } from '../scripts/nav';
     import { setupPicks } from '../scripts/picks';
     import { setupTheme } from '../scripts/theme';
     setupTheme();
+    setupNav();
     setupPicks();
   </script>
 </Layout>
