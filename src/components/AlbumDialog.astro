@@ -1,0 +1,110 @@
+---
+import { render } from 'astro:content';
+import { ui, type Locale } from '../i18n/ui';
+import type { RankedAlbum } from '../lib/tops';
+import Sleeve from './Sleeve.astro';
+
+interface Props {
+  album: RankedAlbum;
+  locale: Locale;
+}
+const { album, locale } = Astro.props;
+const { slug, rank, data, comment, commentLocale } = album;
+const t = ui[locale];
+const Comment = comment ? (await render(comment)).Content : null;
+
+const released = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(data.lanzamiento);
+const facts = [
+  [t.release, released],
+  [t.genres, data.generos.join(', ')],
+  [t.tracks, data.canciones],
+  [t.length, data.duracion],
+  [t.label, data.sello],
+].filter(([, value]) => value !== undefined);
+
+const links = [
+  ['Spotify', data.enlaces.spotify],
+  ['YouTube', data.enlaces.youtube],
+  ['Apple Music', data.enlaces.appleMusic],
+].filter(([, href]) => href);
+
+const spotifyId = data.enlaces.spotify?.match(/album\/([A-Za-z0-9]{22})/)?.[1];
+---
+
+<dialog class="detail" data-dialog={slug} data-color={slug} aria-labelledby={`t-${slug}`}>
+  <div class="detail-bar">
+    <button class="close" type="button" data-close>
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2"></path></svg>
+      <span>{t.close}</span>
+    </button>
+  </div>
+  <div class="detail-body">
+    <div class="detail-object">
+      <Sleeve cover={data.portada} alt={t.cover(data.titulo, data.artista)} />
+    </div>
+    <div class="detail-text">
+      <header>
+        <p class="detail-rank"><span class="sr-only">{t.position(rank)}</span><span aria-hidden="true">{rank}</span></p>
+        <div>
+          <h2 id={`t-${slug}`}>{data.titulo}</h2>
+          <p class="artist">{data.artista}</p>
+        </div>
+      </header>
+
+      {
+        Comment && (
+          <section>
+            <h3>{t.comment}</h3>
+            {commentLocale !== locale && <p class="note">{t.onlySpanish}</p>}
+            <div class="comment" lang={commentLocale}>
+              <Comment />
+            </div>
+          </section>
+        )
+      }
+
+      <section>
+        <h3>{t.favorites}</h3>
+        <ul class="favorites">{data.favoritas.map((song) => <li>{song}</li>)}</ul>
+      </section>
+
+      <section>
+        <h3>{t.listen}</h3>
+        <ul class="links">
+          {
+            links.map(([name, href]) => (
+              <li>
+                <a href={href} target="_blank" rel="noopener noreferrer">
+                  {name}
+                  <span class="sr-only">{` ${t.newTab}`}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        {
+          spotifyId && (
+            <div class="player" data-player={spotifyId} data-title={t.player(data.titulo)}>
+              <button type="button" data-play>
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 3.5v17l14-8.5z" fill="currentColor"></path></svg>
+                <span>{t.play}</span>
+              </button>
+              <p class="note">{t.playNote}</p>
+            </div>
+          )
+        }
+      </section>
+
+      <dl class="facts">
+        {
+          facts.map(([name, value]) => (
+            <div>
+              <dt>{name}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </div>
+</dialog>

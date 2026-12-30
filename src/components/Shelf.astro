@@ -1,0 +1,26 @@
+---
+import { ui, type Locale } from '../i18n/ui';
+import type { RankedAlbum } from '../lib/tops';
+
+interface Props {
+  albums: RankedAlbum[];
+  locale: Locale;
+}
+const { albums, locale } = Astro.props;
+const t = ui[locale];
+---
+
+<nav class="shelf" aria-label={t.shelf} data-dense={albums.length > 24 ? '' : undefined}>
+  <ol>
+    {
+      albums.map(({ slug, rank, data }) => (
+        <li>
+          <a href={`#p-${rank}`} class="spine" data-rank={rank} data-color={slug} aria-label={t.position(rank)}>
+            <span class="spine-rank">{rank}</span>
+            <span class="spine-title" aria-hidden="true">{data.titulo}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</nav>

@@ -1,0 +1,11 @@
+---
+import { site } from '../config/site';
+import { ui, type Locale } from '../i18n/ui';
+const { locale } = Astro.props as { locale: Locale };
+const t = ui[locale];
+---
+
+<footer>
+  <p>{t.disclaimer}</p>
+  <p>{t.credit}{' '}<a href={site.github} target="_blank" rel="noopener noreferrer me">{site.author}<span class="sr-only">{` ${t.newTab}`}</span></a></p>
+</footer>

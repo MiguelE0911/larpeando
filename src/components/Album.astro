@@ -1,0 +1,36 @@
+---
+import { ui, type Locale } from '../i18n/ui';
+import type { RankedAlbum } from '../lib/tops';
+import Sleeve from './Sleeve.astro';
+
+interface Props {
+  album: RankedAlbum;
+  locale: Locale;
+  eager?: boolean;
+}
+const { album, locale, eager = false } = Astro.props;
+const { slug, rank, data } = album;
+const t = ui[locale];
+---
+
+<li
+  class:list={['album', { first: rank === 1 }]}
+  id={`p-${rank}`}
+  data-album={slug}
+  data-rank={rank}
+  data-color={slug}
+>
+  <article>
+    <p class="rank"><span class="sr-only">{t.position(rank)}</span><span aria-hidden="true">{rank}</span></p>
+    <button class="open" type="button" data-open={slug} aria-haspopup="dialog" aria-label={t.openLabel(data.titulo)}>
+      <Sleeve cover={data.portada} alt="" eager={eager} />
+    </button>
+    <div class="info">
+      <h2>{data.titulo}</h2>
+      <p class="artist">{data.artista}</p>
+      <button class="more" type="button" data-open={slug} aria-haspopup="dialog" aria-label={t.openLabel(data.titulo)}>
+        {t.open}
+      </button>
+    </div>
+  </article>
+</li>

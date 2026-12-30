@@ -1,0 +1,7 @@
+---
+import TopPage from '../../components/TopPage.astro';
+import { getYears } from '../../lib/tops';
+const [year] = await getYears();
+---
+
+<TopPage locale="en" year={year!} />

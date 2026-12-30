@@ -1,0 +1,43 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '../styles/global.css';
+import fontUrl from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
+import { createHash } from 'node:crypto';
+import type { Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  noindex: boolean;
+  /** CSS generado en el build (colores de cada álbum). */
+  css: string;
+}
+const { locale, title, description, noindex, css } = Astro.props;
+
+// Se ejecuta antes de pintar, para que el tema guardado no parpadee.
+const themeScript = `(()=>{let t;try{t=localStorage.getItem('theme')}catch{}if(t==='light'||t==='dark')document.documentElement.dataset.theme=t})()`;
+
+const sha = (value: string) => `sha256-${createHash('sha256').update(value).digest('base64')}` as const;
+Astro.csp?.insertScriptHash(sha(themeScript));
+Astro.csp?.insertStyleHash(sha(css));
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
+    <script is:inline set:html={themeScript} />
+    <style is:inline set:html={css} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

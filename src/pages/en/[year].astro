@@ -1,0 +1,10 @@
+---
+import TopPage from '../../components/TopPage.astro';
+import { getYears } from '../../lib/tops';
+
+export async function getStaticPaths() {
+  return (await getYears()).map((year) => ({ params: { year } }));
+}
+---
+
+<TopPage locale="en" year={Astro.params.year} />

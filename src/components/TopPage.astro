@@ -1,0 +1,51 @@
+---
+import { site } from '../config/site';
+import { ui, type Locale } from '../i18n/ui';
+import { getTop } from '../lib/tops';
+import Album from './Album.astro';
+import AlbumDialog from './AlbumDialog.astro';
+import Footer from './Footer.astro';
+import Layout from './Layout.astro';
+import Shelf from './Shelf.astro';
+import ThemeToggle from './ThemeToggle.astro';
+
+interface Props {
+  locale: Locale;
+  year: string;
+}
+const { locale, year } = Astro.props;
+const t = ui[locale];
+const { albums, demo } = await getTop(year, locale);
+const css = albums.map((a) => `[data-color="${a.slug}"]{--c:${a.color};--ink:${a.ink}}`).join('');
+const other: Locale = locale === 'es' ? 'en' : 'es';
+---
+
+<Layout locale={locale} title={`${site.name} ${year}`} description={t.description(year)} noindex={demo} css={css}>
+  <a class="skip" href="#top">{t.skip}</a>
+  <header class="site">
+    <a class="brand" href={locale === 'es' ? '/' : '/en/'}>{site.name}</a>
+    <div class="tools">
+      <a href={other === 'es' ? `/${year}/` : `/en/${year}/`} hreflang={other} lang={other} data-language>{t.language}</a>
+      <ThemeToggle locale={locale} />
+    </div>
+  </header>
+
+  <main>
+    <div class="intro">
+      <h1><span class="sr-only">{`${site.name} `}</span>{year}</h1>
+      <p>{t.intro(albums.length)}</p>
+      {demo && <p class="demo">{t.demo}</p>}
+    </div>
+    <ol class="countdown" id="top" reversed>
+      {albums.map((album, i) => <Album album={album} locale={locale} eager={i === 0} />)}
+    </ol>
+  </main>
+
+  <Footer locale={locale} />
+  <Shelf albums={albums} locale={locale} />
+  {albums.map((album) => <AlbumDialog album={album} locale={locale} />)}
+
+  <script>
+    import '../scripts/main';
+  </script>
+</Layout>
