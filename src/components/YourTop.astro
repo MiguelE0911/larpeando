@@ -1,0 +1,18 @@
+---
+import { ui, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  year: string;
+  /** Total de discos, para el contador de escuchados. */
+  total?: number;
+}
+const { locale, year, total } = Astro.props;
+const t = ui[locale];
+---
+
+<section class="your-top">
+  <h2>{t.yoursQuestion}</h2>
+  {total && <p data-heard-count data-template={t.heardCount(total)} hidden></p>}
+  <a href={`${locale === 'en' ? '/en' : ''}/${year}/tu-top/`}>{t.yoursCta}</a>
+</section>

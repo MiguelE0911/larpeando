@@ -2,6 +2,7 @@
 import { ui, type Locale } from '../i18n/ui';
 import type { RankedAlbum } from '../lib/tops';
 import Country from './Country.astro';
+import HeardToggle from './HeardToggle.astro';
 import Sleeve from './Sleeve.astro';
 
 interface Props {
@@ -30,9 +31,12 @@ const t = ui[locale];
       <h2>{data.titulo}</h2>
       <p class="artist">{data.artista}</p>
       <Country codes={data.pais} locale={locale} />
-      <button class="more" type="button" data-open={slug} aria-haspopup="dialog" aria-label={t.openLabel(data.titulo)}>
-        {t.open}
-      </button>
+      <div class="actions">
+        <button class="more" type="button" data-open={slug} aria-haspopup="dialog" aria-label={t.openLabel(data.titulo)}>
+          {t.open}
+        </button>
+        <HeardToggle slug={slug} title={data.titulo} locale={locale} />
+      </div>
     </div>
   </article>
 </li>

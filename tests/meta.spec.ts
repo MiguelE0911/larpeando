@@ -25,12 +25,12 @@ test('sitemap y robots', async ({ request }) => {
   expect(await (await request.get('/robots.txt')).text()).toContain('sitemap-index.xml');
   const sitemap = await (await request.get('/sitemap-0.xml')).text();
   const paths = [...sitemap.matchAll(/<loc>([^<]+)/g)].map((match) => new URL(match[1]!).pathname).sort();
-  expect(paths).toEqual(['/2026/', '/2026/cara-b/', '/en/2026/', '/en/2026/cara-b/']);
+  expect(paths).toEqual(['/2026/', '/2026/cara-b/', '/2026/tu-top/', '/en/2026/', '/en/2026/cara-b/', '/en/2026/tu-top/']);
 });
 
 test('los títulos caben en una línea en móviles pequeños', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
-  for (const path of ['/', '/2026/cara-b/', '/en/2026/cara-b/', '/no-existe/']) {
+  for (const path of ['/', '/2026/cara-b/', '/en/2026/cara-b/', '/2026/tu-top/', '/no-existe/']) {
     await page.goto(path);
     await page.evaluate(() => document.fonts.ready);
     const { lines, overflow } = await page.locator('h1').evaluate((h1) => ({

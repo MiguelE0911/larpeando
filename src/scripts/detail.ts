@@ -1,4 +1,4 @@
-import { reducedMotion } from './motion';
+import { morph } from './morph';
 
 /** Detalle de un álbum: abre, cierra y mantiene la URL y el botón atrás en sintonía. */
 export function setupDetail() {
@@ -7,7 +7,6 @@ export function setupDetail() {
     dialogs.set(dialog.dataset.dialog!, dialog);
   }
   let current: string | null = null;
-  let running: ViewTransition | null = null;
   /** Cierres hechos por este código: su evento "close" llega más tarde y no debe contar. */
   const closedHere = new WeakSet<HTMLDialogElement>();
 
@@ -15,23 +14,6 @@ export function setupDetail() {
   const slugFromUrl = () => {
     const slug = location.hash.slice(1);
     return dialogs.has(slug) ? slug : null;
-  };
-
-  /** Mueve la portada entre la lista y el detalle. */
-  const morph = async (from: HTMLElement | null, to: HTMLElement | null, update: () => void) => {
-    running?.skipTransition();
-    if (!document.startViewTransition || reducedMotion() || !from || !to) return update();
-    from.classList.add('morph');
-    const transition = document.startViewTransition(() => {
-      from.classList.remove('morph');
-      update();
-      to.classList.add('morph');
-    });
-    running = transition;
-    transition.ready.catch(() => {});
-    await transition.finished.catch(() => {});
-    to.classList.remove('morph');
-    if (running === transition) running = null;
   };
 
   const show = async (slug: string) => {
@@ -46,7 +28,7 @@ export function setupDetail() {
       await Promise.race([image.decode().catch(() => {}), new Promise((done) => setTimeout(done, 250))]);
     }
     if (current !== slug) return;
-    void morph(albumOf(slug)?.querySelector<HTMLElement>('.cover') ?? null, dialog.querySelector<HTMLElement>('.cover'), () => {
+    void morph(albumOf(slug)?.querySelector<HTMLElement>('.cover') ?? null, () => dialog.querySelector<HTMLElement>('.cover'), () => {
       if (current !== slug || dialog.open) return;
       dialog.showModal();
       dialog.scrollTop = 0;
@@ -70,7 +52,7 @@ export function setupDetail() {
     };
     const cover = dialog.querySelector<HTMLElement>('.cover');
     const visible = dialog.open && cover && cover.getBoundingClientRect().bottom > 0;
-    if (animate && visible) void morph(cover, albumOf(slug)?.querySelector<HTMLElement>('.cover') ?? null, close);
+    if (animate && visible) void morph(cover, () => albumOf(slug)?.querySelector<HTMLElement>('.cover') ?? null, close);
     else close();
   };
 
