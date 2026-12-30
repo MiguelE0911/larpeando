@@ -21,3 +21,62 @@ orden:
   - life-1
   - angel-mercado
   - sign-my-cast
+
+# Menciones especiales: salen en la Cara B, sin número.
+menciones:
+  - titulo: "Weight of the Reality Beneath"
+    artista: "Train Breaks Down"
+    pais: US
+    generos: ["Post-Hardcore", "Emo"]
+  - titulo: "you made me / skin on linen"
+    artista: "PISS"
+    pais: CA
+    generos: ["Noise Rock", "Post-Hardcore"]
+  - titulo: "CLICK"
+    artista: "SINAKA"
+    pais: MX
+    generos: ["Reggaeton"]
+  - titulo: "La Hermandad"
+    artista: "La Vendicion, La Obsesion"
+    pais: [ES, MX]
+    generos: ["Reggaeton"]
+  - titulo: "MEDIAVIDA"
+    artista: "Underaiki"
+    pais: VE
+    generos: ["Trap"]
+  - titulo: "HALO"
+    artista: "Tiffany Day"
+    pais: US
+    generos: ["Hyperpop"]
+  - titulo: "Oh yeah?"
+    artista: "Steve Lacy"
+    pais: US
+    generos: ["Alternative R&B", "Neo Soul"]
+  - titulo: "American Football (LP4)"
+    artista: "American Football"
+    pais: US
+    generos: ["Midwest Emo", "Post-Rock"]
+  - titulo: "OMAKASE"
+    artista: "Álvaro Díaz"
+    pais: PR
+    generos: ["Alternative R&B", "Reggaeton"]
+  - titulo: "new avatar"
+    artista: "Kelela"
+    pais: US
+    generos: ["Alternative R&B"]
+  - titulo: "Is it gonna happen again?"
+    artista: "jody积融"
+    pais: CN
+    generos: ["Alternative R&B", "Alt-Pop"]
+  - titulo: "9 months & 50 hours"
+    artista: "Fred again.., LATIN MAFIA"
+    pais: [GB, MX]
+    generos: ["Electronic Dance Music", "Alt-Pop"]
+  - titulo: "WOR$T GIRL IN AMERICA"
+    artista: "Slayyyter"
+    pais: US
+    generos: ["Electroclash", "Dance-Pop"]
+  - titulo: "PERDIENDO RASGOS ADOLESCENTES"
+    artista: "Swaggerboyz"
+    pais: AR
+    generos: ["Experimental Hip Hop", "Dark Plugg"]

@@ -1,0 +1,21 @@
+---
+import { ui, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  year: string;
+  /** Álbum que da color a la etiqueta del disco: el #1. */
+  color: string;
+}
+const { locale, year, color } = Astro.props;
+const t = ui[locale];
+---
+
+<section class="flip" data-color={color}>
+  <a href={`${locale === 'en' ? '/en' : ''}/${year}/cara-b/`}>
+    <span class="flip-side">{t.sideB}</span>
+    <span class="flip-title">{t.sideBTitle}</span>
+    <span class="flip-cta">{t.sideBFlip}</span>
+    <span class="flip-disc b-disc" aria-hidden="true"><span class="disc-face"></span></span>
+  </a>
+</section>

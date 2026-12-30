@@ -62,7 +62,21 @@ orden:
 
 Para reordenar, mueve la línea. Un álbum que no esté en `orden` no se publica, así que puedes tener borradores.
 
-## 4. Comprobar
+## 4. Menciones especiales (opcional)
+
+Van en el mismo `2026.yaml`, en `menciones`, y salen en la Cara B sin número. No necesitan carpeta ni portada:
+
+```yaml
+menciones:
+  - titulo: "Nombre del álbum"
+    artista: "Nombre del artista"
+    pais: CL
+    generos: ["Género"]
+```
+
+Sin `menciones`, la Cara B no existe y el top termina en el #1.
+
+## 5. Comprobar
 
 `npm run dev` para verlo y `npm run build` para validarlo. Si falta un dato o un enlace es incorrecto, el build se detiene e indica el archivo.
 

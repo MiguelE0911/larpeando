@@ -182,6 +182,51 @@ h1, h2, h3 { line-height: 1.02; text-wrap: balance; overflow-wrap: break-word; }
 ::view-transition-group(sleeve) { animation-duration: 0.5s; animation-timing-function: var(--ease); z-index: 2; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.3s; }
 
+/* Paso a la Cara B: el disco asoma tras el #1 */
+.flip { overflow: clip; }
+.flip a { position: relative; display: grid; justify-items: start; align-content: start; min-height: 100svh; padding: 4rem var(--gutter) 0; text-decoration: none; }
+.flip-side, .side-b h1 { font-weight: 800; font-stretch: 125%; letter-spacing: -0.06em; line-height: 0.85; margin-left: -0.04em; }
+.flip-side { font-size: 21vw; }
+.flip-title { margin-top: 1.25rem; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; }
+.flip-cta { margin-top: 0.75rem; font-weight: 600; text-decoration: underline; text-underline-offset: 0.3em; text-decoration-thickness: 2px; }
+.flip a:hover .flip-cta { text-decoration-thickness: 4px; }
+.flip-disc { position: absolute; left: 50%; top: 46%; width: min(118vw, 84svh); aspect-ratio: 1; translate: -50% 0; transition: translate 0.6s var(--ease); }
+.flip-disc .disc-face { display: block; }
+.flip a:hover .flip-disc, .flip a:focus-visible .flip-disc { translate: -50% -4%; }
+.flip a:focus-visible { outline-offset: -6px; }
+
+/* Cara B */
+.side-b { position: relative; }
+.side-b h1 { font-size: 21vw; white-space: nowrap; }
+.side-b-intro { padding: 1.5rem var(--gutter) 0; min-height: 46svh; }
+.side-b-intro p { margin-top: 1.5rem; max-width: 26rem; font-size: 1.1875rem; line-height: 1.4; text-wrap: balance; }
+.side-b-intro .side-b-hint { margin-top: 0.5rem; font-size: 1rem; }
+.mentions { padding-inline: var(--gutter); }
+.mentions li { display: grid; align-content: center; justify-items: start; min-height: 46svh; padding-block: 1.5rem; color: var(--muted); transition: color 0.3s; }
+.mentions li.playing { color: var(--fg); }
+.mentions h2 { font-size: clamp(2rem, 9.5vw, 2.75rem); font-weight: 800; font-stretch: 110%; letter-spacing: -0.04em; max-width: 100%; }
+.mentions .artist { margin-top: 0.6rem; }
+.genres { margin-top: 0.35rem; }
+.turntable { position: sticky; bottom: 0; z-index: 1; height: 42svh; overflow: clip; pointer-events: none; background: linear-gradient(transparent, var(--bg) 2.5rem); }
+.platter { position: absolute; left: 50%; top: 2.75rem; width: min(118vw, 84svh); aspect-ratio: 1; margin-left: calc(min(118vw, 84svh) / -2); border-radius: 50%; pointer-events: auto; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.platter.held { cursor: grabbing; }
+.platter svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.groove { stroke: var(--c); transition: r 0.35s var(--ease); }
+.label { transform: rotate(var(--spin, 0deg)); fill: var(--ink); font-size: 4.1px; font-weight: 700; }
+.label-b { font-size: 14px; font-weight: 800; font-stretch: 125%; }
+.arm line { stroke: light-dark(#8b8b8b, #c4c4c4); stroke-width: 1.8; stroke-linecap: round; }
+.arm .pivot { fill: light-dark(#8b8b8b, #c4c4c4); }
+.arm .head { fill: light-dark(#ffffff, #f2f2f2); stroke: #141414; stroke-width: 0.8; }
+.side-b-back { position: relative; padding: 3rem var(--gutter) 0; font-size: 1.25rem; font-weight: 700; }
+
+/* Entre páginas, el disco se da la vuelta. Se activa en Layout.astro y solo donde el navegador lo admite. */
+:root:active-view-transition-type(flip) .b-disc { view-transition-name: b-disc; }
+::view-transition-group(b-disc) { animation-duration: 0.7s; animation-timing-function: var(--ease); }
+::view-transition-old(b-disc) { animation: flip-away 0.35s ease-in both; }
+::view-transition-new(b-disc) { animation: flip-in 0.35s 0.35s ease-out both; }
+@keyframes flip-away { to { transform: scaleX(0); } }
+@keyframes flip-in { from { transform: scaleX(0); } }
+
 /* Pie */
 footer { padding: 3rem var(--gutter) calc(var(--shelf) + 2.5rem); display: grid; gap: 0.75rem; font-size: 0.9375rem; color: var(--muted); }
 footer p { max-width: 32rem; }
@@ -212,6 +257,21 @@ footer a { color: var(--fg); font-weight: 600; }
   .reached .spine-title { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.3; }
   [data-dense] .spine:not([aria-current]) .spine-title { display: none; }
   [data-dense] li:has([aria-current]) { flex: 0 0 1.75rem; }
+
+  .flip a { min-height: 90svh; align-content: center; padding-block: 0; }
+  .flip-side { font-size: min(11.5vw, 15rem); }
+  .side-b h1 { font-size: min(9.5vw, 13rem); }
+  .flip-disc { left: auto; right: -14vw; top: 50%; width: min(58vw, 96svh); translate: 0 -50%; }
+  .flip a:hover .flip-disc, .flip a:focus-visible .flip-disc { translate: -4% -50%; }
+
+  .side-b { --disc: min(42vw, 76svh); display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+  .side-b-intro { min-height: 70svh; padding-top: 12svh; }
+  .side-b-intro p { font-size: 1.375rem; }
+  .mentions { padding-right: 2rem; padding-bottom: 25svh; }
+  .mentions li { min-height: 50svh; }
+  .mentions h2 { font-size: clamp(2.25rem, 3.8vw, 4.25rem); }
+  .turntable { top: 0; bottom: auto; width: calc(var(--disc) * 1.18 + 4vw); height: 100svh; background: none; }
+  .platter { left: 0; top: 50%; width: var(--disc); margin: calc(var(--disc) / -2) 0 0; }
 
   .detail-body { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: calc(var(--cover) * 0.26 + 3rem); padding-block: 1.5rem 5rem; }
   .detail-object { position: sticky; top: 5rem; align-self: start; }

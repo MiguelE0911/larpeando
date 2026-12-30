@@ -19,6 +19,9 @@ const country = z.string().refine(isCountry, {
   error: 'El país va con su código de dos letras en mayúsculas, como CL, US o GB.',
 });
 
+/** Un código, o una lista si es una colaboración entre países. */
+const countries = z.union([country.transform((code) => [code]), z.array(country)]).default([]);
+
 /** Datos del álbum y comentario en español: albums/<año>/<slug>/es.md */
 const albums = defineCollection({
   loader: glob({
@@ -30,10 +33,7 @@ const albums = defineCollection({
     z.strictObject({
       titulo: text,
       artista: text,
-      /** Un código, o una lista si es una colaboración entre países. */
-      pais: z
-        .union([country.transform((code) => [code]), z.array(country)])
-        .default([]),
+      pais: countries,
       lanzamiento: z.coerce.date(),
       portada: image(),
       generos: z.array(text).min(1),
@@ -74,6 +74,9 @@ const tops = defineCollection({
       .array(z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'El slug solo admite minúsculas, números y guiones.'))
       .min(1)
       .refine((slugs) => new Set(slugs).size === slugs.length, { error: 'Hay un álbum repetido en el orden.' }),
+    menciones: z
+      .array(z.strictObject({ titulo: text, artista: text, pais: countries, generos: z.array(text).min(1) }))
+      .default([]),
   }),
 });
 

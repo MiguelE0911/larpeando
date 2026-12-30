@@ -13,7 +13,12 @@ interface Props {
   /** CSS generado en el build (colores de cada álbum). */
   css: string;
 }
-const { locale, title, description, noindex, css } = Astro.props;
+const { locale, title, description, noindex } = Astro.props;
+
+// Permiso para animar el paso entre páginas. Va en el <head>, no en global.css: el navegador
+// lo consulta al mostrar la página, y una hoja externa puede llegar un instante tarde.
+const pageTransition = '@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto;types:flip}}';
+const css = pageTransition + Astro.props.css;
 
 // Se ejecuta antes de pintar, para que el tema guardado no parpadee.
 const themeScript = `(()=>{let t;try{t=localStorage.getItem('theme')}catch{}if(t==='light'||t==='dark')document.documentElement.dataset.theme=t})()`;

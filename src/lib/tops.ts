@@ -18,12 +18,19 @@ export interface Top {
   demo: boolean;
   /** En cuenta regresiva: el #1 es el último. */
   albums: RankedAlbum[];
+  /** Menciones especiales, sin puesto. */
+  mentions: CollectionEntry<'tops'>['data']['menciones'];
 }
 
 const hasText = (entry: { body?: string | undefined }) => Boolean(entry.body?.trim());
 
 export async function getYears(): Promise<string[]> {
   return (await getCollection('tops')).map((top) => top.id).sort().reverse();
+}
+
+/** Años que tienen Cara B. */
+export async function getYearsWithMentions(): Promise<string[]> {
+  return (await getCollection('tops', (top) => top.data.menciones.length > 0)).map((top) => top.id);
 }
 
 export async function getTop(year: string, locale: Locale): Promise<Top> {
@@ -53,5 +60,5 @@ export async function getTop(year: string, locale: Locale): Promise<Top> {
     }),
   );
 
-  return { year, demo: top.data.demo, albums: albums.reverse() };
+  return { year, demo: top.data.demo, albums: albums.reverse(), mentions: top.data.menciones };
 }

@@ -1,0 +1,21 @@
+---
+import { site } from '../config/site';
+import { ui, type Locale } from '../i18n/ui';
+import ThemeToggle from './ThemeToggle.astro';
+
+interface Props {
+  locale: Locale;
+  /** Ruta de la página sin el idioma, para enlazar a su traducción. */
+  path: string;
+}
+const { locale, path } = Astro.props;
+const other: Locale = locale === 'es' ? 'en' : 'es';
+---
+
+<header class="site">
+  <a class="brand" href={locale === 'es' ? '/' : '/en/'}>{site.name}</a>
+  <div class="tools">
+    <a href={other === 'es' ? `/${path}` : `/en/${path}`} hreflang={other} lang={other} data-language>{ui[locale].language}</a>
+    <ThemeToggle locale={locale} />
+  </div>
+</header>

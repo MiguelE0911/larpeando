@@ -1,0 +1,10 @@
+---
+import SideBPage from '../../../components/SideBPage.astro';
+import { getYearsWithMentions } from '../../../lib/tops';
+
+export async function getStaticPaths() {
+  return (await getYearsWithMentions()).map((year) => ({ params: { year } }));
+}
+---
+
+<SideBPage locale="en" year={Astro.params.year} />
