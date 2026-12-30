@@ -1,0 +1,10 @@
+---
+import PicksPage from '../../components/PicksPage.astro';
+import { getYears } from '../../lib/tops';
+
+export async function getStaticPaths() {
+  return (await getYears()).map((year) => ({ params: { year } }));
+}
+---
+
+<PicksPage locale="es" year={Astro.params.year} />

@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
 import type { Locale } from '../i18n/ui';
 import { coverColor, inkFor } from './color';
@@ -21,6 +22,9 @@ export interface Top {
   /** Menciones especiales, sin puesto. */
   mentions: CollectionEntry<'tops'>['data']['menciones'];
 }
+
+/** Identificador corto para compartir por enlace. No cambia aunque cambie el orden del top. */
+export const shareCode = (slug: string) => createHash('sha256').update(slug).digest('hex').slice(0, 5);
 
 const hasText = (entry: { body?: string | undefined }) => Boolean(entry.body?.trim());
 
@@ -59,6 +63,9 @@ export async function getTop(year: string, locale: Locale): Promise<Top> {
       };
     }),
   );
+
+  const codes = new Set(albums.map((album) => shareCode(album.slug)));
+  if (codes.size !== albums.length) throw new Error(`tops/${year}.yaml: dos álbumes comparten código. Cambia el nombre de una carpeta.`);
 
   return { year, demo: top.data.demo, albums: albums.reverse(), mentions: top.data.menciones };
 }

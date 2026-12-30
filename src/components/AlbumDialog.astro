@@ -3,6 +3,7 @@ import { render } from 'astro:content';
 import { ui, type Locale } from '../i18n/ui';
 import type { RankedAlbum } from '../lib/tops';
 import Country from './Country.astro';
+import HeardToggle from './HeardToggle.astro';
 import Sleeve from './Sleeve.astro';
 
 interface Props {
@@ -50,6 +51,7 @@ const spotifyId = data.enlaces.spotify?.match(/album\/([A-Za-z0-9]{22})/)?.[1];
           <h2 id={`t-${slug}`}>{data.titulo}</h2>
           <p class="artist">{data.artista}</p>
           <Country codes={data.pais} locale={locale} />
+          <HeardToggle slug={slug} title={data.titulo} locale={locale} />
         </div>
       </header>
 

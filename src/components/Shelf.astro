@@ -15,7 +15,7 @@ const t = ui[locale];
     {
       albums.map(({ slug, rank, data }) => (
         <li>
-          <a href={`#p-${rank}`} class="spine" data-rank={rank} data-color={slug} aria-label={t.position(rank)}>
+          <a href={`#p-${rank}`} class="spine" data-rank={rank} data-color={slug} aria-label={t.position(rank)} data-label={t.position(rank)} data-label-heard={`${t.position(rank)}, ${t.heard.toLowerCase()}`}>
             <span class="spine-rank">{rank}</span>
             <span class="spine-title" aria-hidden="true">{data.titulo}</span>
           </a>

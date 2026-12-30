@@ -1,0 +1,19 @@
+---
+import { ui, type Locale } from '../i18n/ui';
+
+interface Props {
+  slug: string;
+  title: string;
+  locale: Locale;
+}
+const { slug, title, locale } = Astro.props;
+const t = ui[locale];
+---
+
+<button class="heard" type="button" data-heard={slug} aria-pressed="false" aria-label={`${t.heard}: ${title}`}>
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"></circle>
+    <path d="M7.5 12.5l3 3 6-7" fill="none" stroke-width="2.4"></path>
+  </svg>
+  <span>{t.heard}</span>
+</button>

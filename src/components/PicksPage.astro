@@ -1,0 +1,95 @@
+---
+import { Image } from 'astro:assets';
+import { site } from '../config/site';
+import { ui, type Locale } from '../i18n/ui';
+import { getTop, shareCode } from '../lib/tops';
+import Footer from './Footer.astro';
+import Header from './Header.astro';
+import Layout from './Layout.astro';
+
+interface Props {
+  locale: Locale;
+  year: string;
+}
+const { locale, year } = Astro.props;
+const t = ui[locale];
+const { albums, demo } = await getTop(year, locale);
+const ranked = [...albums].reverse();
+const max = Math.min(5, ranked.length);
+const base = `${locale === 'en' ? '/en' : ''}/${year}/`;
+const css = ranked.map((a) => `[data-color="${a.slug}"]{--c:${a.color};--ink:${a.ink}}`).join('');
+---
+
+<Layout
+  locale={locale}
+  title={`${t.yours(max)} · ${site.name} ${year}`}
+  description={t.yoursDescription(max, year)}
+  noindex={demo}
+  css={css}
+  path={`${year}/tu-top/`}
+  image={`/og/${year}.png`}
+>
+  <Header locale={locale} path={`${year}/tu-top/`} />
+
+  <main class="picks" data-picks data-mode="edit" data-year={year} data-max={max} data-full={t.picksFull(max)} data-copied={t.picksCopied}>
+    <div class="picks-side">
+      <h1><span class="only-edit">{t.yours(max)}</span><span class="only-shared">{t.sharedTop(max)}</span></h1>
+      <p class="only-edit">{t.picksIntro}</p>
+      <ol class="picks-list" data-list></ol>
+      <p class="note" data-hint data-one={t.picksMissingOne} data-many={t.picksMissing} hidden></p>
+      <button class="share" type="button" data-share hidden>{t.picksShare}</button>
+      <p class="picks-status" role="status" data-status></p>
+      <p class="only-shared"><a class="share" href={`${base}tu-top/`}>{t.picksOwn}</a></p>
+    </div>
+
+    <ul class="wall only-edit" aria-label={t.wall}>
+      {
+        ranked.map(({ slug, data }) => (
+          <li>
+            <button
+              type="button"
+              data-code={shareCode(slug)}
+              data-color={slug}
+              data-title={data.titulo}
+              data-artist={data.artista}
+              aria-pressed="false"
+              aria-label={`${data.titulo}, ${data.artista}`}
+            >
+              <span class="wall-cover">
+                <Image src={data.portada} alt="" width={320} widths={[120, 200, 320, 480]} sizes="(min-width: 60rem) 11rem, 22vw" quality={78} />
+              </span>
+            </button>
+          </li>
+        ))
+      }
+    </ul>
+
+    <template>
+      <li>
+        <span class="pick-cover"></span>
+        <span class="pick-text">
+          <span class="pick-title" data-title></span>
+          <span data-artist></span>
+        </span>
+        <span class="pick-controls" data-controls>
+          <button type="button" data-up data-label={t.picksUp}>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2"></path></svg>
+          </button>
+          <button type="button" data-remove data-label={t.picksRemove}>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2"></path></svg>
+          </button>
+        </span>
+      </li>
+    </template>
+  </main>
+
+  <nav class="side-b-back" aria-label={t.sideABack}><a href={base}>{t.lostBack}</a></nav>
+  <Footer locale={locale} />
+
+  <script>
+    import { setupPicks } from '../scripts/picks';
+    import { setupTheme } from '../scripts/theme';
+    setupTheme();
+    setupPicks();
+  </script>
+</Layout>
