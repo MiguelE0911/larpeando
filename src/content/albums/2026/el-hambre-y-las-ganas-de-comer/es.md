@@ -1,6 +1,7 @@
 ---
 titulo: "El Hambre y las Ganas de Comer"
 artista: "La Estrategia del Caracol, Cámara Chilena de la Destrucción"
+pais: CL
 lanzamiento: 2026-04-22
 portada: ./cover.jpg
 generos: ["Emo"]

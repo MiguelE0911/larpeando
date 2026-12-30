@@ -1,6 +1,7 @@
 ---
 titulo: "A Stranger To You"
 artista: "Loathe"
+pais: GB
 lanzamiento: 2026-07-17
 portada: ./cover.jpg
 generos: ["Metal"]

@@ -1,6 +1,7 @@
 ---
 titulo: "How to Count to Five"
 artista: "Holidays in United States"
+pais: US
 lanzamiento: 2026-10-02
 portada: ./cover.jpg
 generos: ["Emo"]

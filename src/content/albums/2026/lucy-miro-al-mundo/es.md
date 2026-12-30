@@ -1,6 +1,7 @@
 ---
 titulo: "lucy miró al mundo y notó que está girando"
 artista: "AKRIILA"
+pais: CL
 lanzamiento: 2026-09-03
 portada: ./cover.jpg
 generos: ["Música latina"]

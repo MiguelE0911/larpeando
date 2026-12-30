@@ -1,6 +1,7 @@
 ---
 titulo: "LINDO Y BELLO"
 artista: "FANTA ROSARIO"
+pais: PR
 lanzamiento: 2026-03-07
 portada: ./cover.jpg
 generos: ["Trap"]

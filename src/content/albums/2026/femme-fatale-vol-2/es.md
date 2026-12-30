@@ -1,6 +1,7 @@
 ---
 titulo: "Femme Fatale Vol. 2"
 artista: "Mon Laferte"
+pais: CL
 lanzamiento: 2026-06-12
 portada: ./cover.jpg
 generos: ["Pop latino"]
