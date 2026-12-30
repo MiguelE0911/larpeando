@@ -34,20 +34,20 @@ menciones:
     generos: ["Noise Rock", "Post-Hardcore"]
   - titulo: "CLICK"
     artista: "SINAKA"
-    pais: MX
+    pais: CL
     generos: ["Reggaeton"]
   - titulo: "La Hermandad"
     artista: "La Vendicion, La Obsesion"
     pais: [ES, MX]
-    generos: ["Reggaeton"]
+    generos: ["Reggaeton", "Neoperreo"]
   - titulo: "MEDIAVIDA"
     artista: "Underaiki"
     pais: VE
-    generos: ["Trap"]
+    generos: ["Trap", "Emo Rap", "Pop Rap"]
   - titulo: "HALO"
     artista: "Tiffany Day"
     pais: US
-    generos: ["Hyperpop"]
+    generos: ["Hyperpop", "Electro House"]
   - titulo: "Oh yeah?"
     artista: "Steve Lacy"
     pais: US
@@ -55,7 +55,7 @@ menciones:
   - titulo: "American Football (LP4)"
     artista: "American Football"
     pais: US
-    generos: ["Midwest Emo", "Post-Rock"]
+    generos: ["Indie Rock", "Post-Rock", "Dream Pop"]
   - titulo: "OMAKASE"
     artista: "Álvaro Díaz"
     pais: PR
@@ -67,7 +67,7 @@ menciones:
   - titulo: "Is it gonna happen again?"
     artista: "jody积融"
     pais: CN
-    generos: ["Alternative R&B", "Alt-Pop"]
+    generos: ["Alternative R&B", "Alt-Pop", "Hyperpop"]
   - titulo: "9 months & 50 hours"
     artista: "Fred again.., LATIN MAFIA"
     pais: [GB, MX]

@@ -2,8 +2,8 @@ export type Locale = 'es' | 'en';
 
 export const ui = {
   es: {
-    description: (year: string) => `Los álbumes de ${year} que más me gustaron, en cuenta regresiva.`,
-    intro: (n: number) => `${n} álbumes que me acompañaron este año, del ${n} al 1.`,
+    description: (year: string) => `Los álbumes de ${year} que más resonaron en mí, en cuenta regresiva.`,
+    intro: (n: number) => `El año quedó en un recuerdo, pero su música vivirá para la eternidad. ${n} discos del '26 para mi 2026.`,
     demo: 'Contenido de ejemplo: estos álbumes no existen.',
     skip: 'Saltar al top',
     shelf: 'Estantería: ir a un puesto',
@@ -35,12 +35,12 @@ export const ui = {
     sideBIntro: (n: number) => `${n} discos que se quedaron fuera del top, pero no de mi año. Aquí no hay números.`,
     sideBHint: 'Baja, o gira el disco.',
     sideABack: 'Volver a la cara A',
-    disclaimer: 'Un ranking personal, hecho por puro entretenimiento. Las portadas pertenecen a sus autores.',
+    disclaimer: 'Un ranking personal, hecho por puro amor a la música. Las portadas pertenecen a sus autores.',
     credit: 'Hecho por',
   },
   en: {
     description: (year: string) => `My favourite albums of ${year}, counted down.`,
-    intro: (n: number) => `${n} albums that kept me company this year, from ${n} to 1.`,
+    intro: (n: number) => `The year has faded into a memory, but its music will live on for eternity. ${n} records from '26 for my 2026.`,
     demo: 'Sample content: these albums don’t exist.',
     skip: 'Skip to the list',
     shelf: 'Shelf: go to a position',
@@ -72,7 +72,7 @@ export const ui = {
     sideBIntro: (n: number) => `${n} records that missed the list, but not my year. No numbers here.`,
     sideBHint: 'Scroll, or spin the record.',
     sideABack: 'Back to side A',
-    disclaimer: 'A personal ranking, made purely for fun. Cover art belongs to its creators.',
+    disclaimer: 'A personal ranking, created out of a pure love for music. Cover art belongs to its creators.',
     credit: 'Made by',
   },
 } as const;
