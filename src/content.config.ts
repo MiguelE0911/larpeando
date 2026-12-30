@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { isCountry } from './lib/countries';
 
 const link = (service: string, hosts: string[], path?: RegExp) =>
   z.string().refine(
@@ -14,6 +15,10 @@ const link = (service: string, hosts: string[], path?: RegExp) =>
 
 const text = z.string().trim().min(1);
 
+const country = z.string().refine(isCountry, {
+  error: 'El país va con su código de dos letras en mayúsculas, como CL, US o GB.',
+});
+
 /** Datos del álbum y comentario en español: albums/<año>/<slug>/es.md */
 const albums = defineCollection({
   loader: glob({
@@ -25,6 +30,10 @@ const albums = defineCollection({
     z.strictObject({
       titulo: text,
       artista: text,
+      /** Un código, o una lista si es una colaboración entre países. */
+      pais: z
+        .union([country.transform((code) => [code]), z.array(country)])
+        .default([]),
       lanzamiento: z.coerce.date(),
       portada: image(),
       generos: z.array(text).min(1),

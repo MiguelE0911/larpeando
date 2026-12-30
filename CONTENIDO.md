@@ -19,6 +19,7 @@ src/content/
 ---
 titulo: "Nombre del álbum"
 artista: "Nombre del artista"
+pais: CL
 lanzamiento: 2026-03-14
 portada: ./cover.jpg
 generos: ["Género", "Otro género"]
@@ -40,6 +41,7 @@ Tu comentario. Puedes usar *cursiva*, **negrita** y varios párrafos.
 ```
 
 - Hace falta al menos un enlace. El de Spotify tiene que ser de un **álbum**, porque de él sale el reproductor.
+- `pais` es el código de dos letras del país de origen (`CL`, `US`, `GB`, `PR`…). El nombre y la bandera salen solos. Para varios países: `pais: [CL, US]`. Es opcional. Lista de códigos: <https://es.wikipedia.org/wiki/ISO_3166-1_alfa-2>.
 - Si aún no tienes favoritas o comentario, déjalos vacíos: esa sección no se muestra.
 - `color` es el del lomo y el disco. Si no lo pones, se calcula de la portada.
 
@@ -70,6 +72,7 @@ Un solo archivo con este formato, en orden, y las portadas en una carpeta aparte
 
 ```
 #1 Nombre del álbum - Artista
+País: Chile
 Lanzamiento: 2026-03-14
 Géneros: Género, Otro género
 Favoritas: Canción uno, Canción dos

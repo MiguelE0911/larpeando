@@ -1,0 +1,24 @@
+---
+import { ui, type Locale } from '../i18n/ui';
+import { countryFlag, countryName } from '../lib/countries';
+
+interface Props {
+  codes: string[];
+  locale: Locale;
+}
+const { codes, locale } = Astro.props;
+---
+
+{
+  codes.length > 0 && (
+    <p class="countries">
+      <span class="sr-only">{`${ui[locale].country}: `}</span>
+      {codes.map((code) => (
+        <span class="country">
+          {countryName(code, locale)}
+          <img src={countryFlag(code)} alt="" width="24" height="16" />
+        </span>
+      ))}
+    </p>
+  )
+}

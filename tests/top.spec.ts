@@ -118,6 +118,14 @@ test('todos los lomos se distinguen del fondo en ambos temas', async ({ page }) 
   }
 });
 
+test('cada país muestra su nombre y su bandera', async ({ page }) => {
+  await page.goto('/');
+  for (const country of await page.locator('.album .country').all()) {
+    await expect(country).toHaveText(/\p{L}{3,}/u);
+    await expect.poll(() => country.locator('img').evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  }
+});
+
 test('arrastrar por la estantería recorre el top', async ({ page }) => {
   await page.goto('/');
   const box = (await page.locator('.shelf ol').boundingBox())!;
