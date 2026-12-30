@@ -1,7 +1,7 @@
 name: CI
 on:
   push:
-    branches: [main, develop]
+    branches: [main]
   pull_request:
 
 permissions:
@@ -34,8 +34,6 @@ jobs:
 
   audit:
     runs-on: ubuntu-latest
-    # Informativo: hoy hay avisos en svgo, que llega con Astro y solo se usa al compilar.
-    continue-on-error: true
     steps:
       - uses: actions/checkout@v7
       - run: npm audit --audit-level=high
