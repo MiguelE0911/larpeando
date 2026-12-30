@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import { site } from '../config/site';
 import { ui, type Locale } from '../i18n/ui';
 import { groove, needle } from '../lib/turntable';
@@ -46,6 +47,19 @@ const arm = needle(start.radius);
         {
           mentions.map((mention, i) => (
             <li class:list={{ playing: i === 0 }}>
+              {mention.portada && (
+                <Image
+                  class="mention-cover"
+                  src={mention.portada}
+                  alt={t.cover(mention.titulo, mention.artista)}
+                  width={240}
+                  height={240}
+                  widths={[120, 240, 360]}
+                  sizes="(min-width: 60rem) 7rem, 5rem"
+                  quality={78}
+                  loading={i === 0 ? 'eager' : 'lazy'}
+                />
+              )}
               <h2>{mention.titulo}</h2>
               <p class="artist">{mention.artista}</p>
               <Country codes={mention.pais} locale={locale} />

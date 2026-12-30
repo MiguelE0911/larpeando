@@ -14,16 +14,21 @@ const luminance = (rgb: Rgb) => {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 };
 
+/** Portada que está junto a un es.md. */
+export async function coverFile(entryPath: string): Promise<string | undefined> {
+  const folder = dirname(entryPath);
+  const file = (await readdir(folder)).find((name) => /^cover\.(jpe?g|png|webp|avif)$/i.test(name));
+  return file && join(folder, file);
+}
+
 /**
  * Color con más carácter de la portada: pesa más lo vivo que lo abundante.
  * Descarta los tonos que se perderían sobre el fondo blanco o el gris oscuro.
  */
-export async function coverColor(entryPath: string): Promise<string> {
-  const folder = dirname(entryPath);
-  const file = (await readdir(folder)).find((name) => /^cover\.(jpe?g|png|webp|avif)$/i.test(name));
+export async function coverColor(file: string | undefined): Promise<string> {
   if (!file) return '#8a8a8a';
 
-  const { data } = await sharp(join(folder, file))
+  const { data } = await sharp(file)
     .resize(48, 48, { fit: 'cover' })
     .toColourspace('srgb')
     .removeAlpha()

@@ -65,19 +65,36 @@ const comments = defineCollection({
   schema: z.strictObject({}),
 });
 
+/** Guarda también la ruta escrita de la portada: de ese archivo sale el color del disco. */
+const keepPath = (value: unknown) =>
+  value && typeof value === 'object' && 'portada' in value ? { ...value, archivo: value.portada } : value;
+
 /** Orden del top: tops/<año>.yaml */
 const tops = defineCollection({
   loader: glob({ pattern: '*.yaml', base: './src/content/tops' }),
-  schema: z.strictObject({
-    demo: z.boolean().default(false),
-    orden: z
-      .array(z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'El slug solo admite minúsculas, números y guiones.'))
-      .min(1)
-      .refine((slugs) => new Set(slugs).size === slugs.length, { error: 'Hay un álbum repetido en el orden.' }),
-    menciones: z
-      .array(z.strictObject({ titulo: text, artista: text, pais: countries, generos: z.array(text).min(1) }))
-      .default([]),
-  }),
+  schema: ({ image }) =>
+    z.strictObject({
+      demo: z.boolean().default(false),
+      orden: z
+        .array(z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'El slug solo admite minúsculas, números y guiones.'))
+        .min(1)
+        .refine((slugs) => new Set(slugs).size === slugs.length, { error: 'Hay un álbum repetido en el orden.' }),
+      menciones: z
+        .array(
+          z.preprocess(
+            keepPath,
+            z.strictObject({
+              titulo: text,
+              artista: text,
+              portada: image().optional(),
+              archivo: text.optional(),
+              pais: countries,
+              generos: z.array(text).min(1),
+            }),
+          ),
+        )
+        .default([]),
+    }),
 });
 
 export const collections = { albums, comments, tops };

@@ -66,6 +66,20 @@ test('armar, ordenar y recordar el top 5', async ({ page }) => {
   await expect(page.locator('[data-share]')).toBeHidden();
 });
 
+test('las menciones especiales también se pueden elegir y compartir', async ({ page }) => {
+  await page.goto(url);
+  await expect(wall(page)).toHaveCount(30);
+  await page.getByRole('button', { name: 'OMAKASE, Álvaro Díaz' }).click();
+  await expect.poll(() => titles(page)).toEqual(['OMAKASE']);
+  await page.reload();
+  expect(await titles(page)).toEqual(['OMAKASE']);
+  const code = await wall(page).and(page.locator('[data-title="OMAKASE"]')).getAttribute('data-code');
+  await page.goto('about:blank');
+  await page.goto(`${url}#t=${code}`);
+  await expect(page.locator('h1')).toContainText('compartido');
+  expect(await titles(page)).toEqual(['OMAKASE']);
+});
+
 test('el enlace compartido muestra ese top sin tocar el propio', async ({ page, context, isMobile }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   // Sin menú nativo de compartir, se copia el enlace.

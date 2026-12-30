@@ -43,6 +43,19 @@ test('todas las menciones llegan a sonar al bajar', async ({ page }) => {
   expect([...seen].sort((a, b) => a - b)).toEqual(Array.from({ length: count }, (_, i) => i));
 });
 
+test('cada mención muestra su portada', async ({ page }) => {
+  await page.goto(url);
+  const items = page.locator('.mentions li');
+  for (const item of await items.all()) {
+    const cover = item.locator('.mention-cover');
+    await cover.scrollIntoViewIfNeeded();
+    await expect(cover).toHaveAttribute('alt', /^Portada de .+, de .+/);
+    await expect.poll(() => cover.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+    const box = (await cover.boundingBox())!;
+    expect(Math.abs(box.width - box.height)).toBeLessThan(1);
+  }
+});
+
 test('girar el disco a mano avanza la lista', async ({ page }) => {
   await page.goto(url);
   await page.evaluate(() => document.querySelector('.mentions')!.scrollIntoView({ behavior: 'instant' }));

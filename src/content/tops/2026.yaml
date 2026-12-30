@@ -25,58 +25,72 @@ orden:
 # Menciones especiales: salen en la Cara B, sin número.
 menciones:
   - titulo: "Weight of the Reality Beneath"
+    portada: ../albums/2026/weight-of-the-reality-beneath/cover.jpg
     artista: "Train Breaks Down"
     pais: US
     generos: ["Post-Hardcore", "Emo"]
   - titulo: "you made me / skin on linen"
+    portada: ./2026/you-made-me-skin-on-linen.jpg
     artista: "PISS"
     pais: CA
     generos: ["Noise Rock", "Post-Hardcore"]
   - titulo: "CLICK"
+    portada: ./2026/click.jpg
     artista: "SINAKA"
     pais: CL
     generos: ["Reggaeton"]
   - titulo: "La Hermandad"
+    portada: ./2026/la-hermandad.jpg
     artista: "La Vendicion, La Obsesion"
     pais: [ES, MX]
     generos: ["Reggaeton", "Neoperreo"]
   - titulo: "MEDIAVIDA"
+    portada: ./2026/mediavida.jpg
     artista: "Underaiki"
     pais: VE
     generos: ["Trap", "Emo Rap", "Pop Rap"]
   - titulo: "HALO"
+    portada: ./2026/halo.jpg
     artista: "Tiffany Day"
     pais: US
     generos: ["Hyperpop", "Electro House"]
   - titulo: "Oh yeah?"
+    portada: ./2026/oh-yeah.jpg
     artista: "Steve Lacy"
     pais: US
     generos: ["Alternative R&B", "Neo Soul"]
   - titulo: "American Football (LP4)"
+    portada: ./2026/american-football-lp4.jpg
     artista: "American Football"
     pais: US
     generos: ["Indie Rock", "Post-Rock", "Dream Pop"]
   - titulo: "OMAKASE"
+    portada: ./2026/omakase.jpg
     artista: "Álvaro Díaz"
     pais: PR
     generos: ["Alternative R&B", "Reggaeton"]
   - titulo: "new avatar"
+    portada: ./2026/new-avatar.jpg
     artista: "Kelela"
     pais: US
     generos: ["Alternative R&B"]
   - titulo: "Is it gonna happen again?"
+    portada: ./2026/is-it-gonna-happen-again.jpg
     artista: "jody积融"
     pais: CN
     generos: ["Alternative R&B", "Alt-Pop", "Hyperpop"]
   - titulo: "9 months & 50 hours"
+    portada: ./2026/9-months-50-hours.jpg
     artista: "Fred again.., LATIN MAFIA"
     pais: [GB, MX]
     generos: ["Electronic Dance Music", "Alt-Pop"]
   - titulo: "WOR$T GIRL IN AMERICA"
+    portada: ./2026/worst-girl-in-america.jpg
     artista: "Slayyyter"
     pais: US
     generos: ["Electroclash", "Dance-Pop"]
   - titulo: "PERDIENDO RASGOS ADOLESCENTES"
+    portada: ./2026/perdiendo-rasgos-adolescentes.jpg
     artista: "Swaggerboyz"
     pais: AR
     generos: ["Experimental Hip Hop", "Dark Plugg"]

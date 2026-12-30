@@ -1,7 +1,9 @@
 import { createHash } from 'node:crypto';
+import { dirname, join } from 'node:path';
+import type { ImageMetadata } from 'astro';
 import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
 import type { Locale } from '../i18n/ui';
-import { coverColor, inkFor } from './color';
+import { coverColor, coverFile, inkFor } from './color';
 
 export interface RankedAlbum {
   slug: string;
@@ -21,6 +23,16 @@ export interface Top {
   albums: RankedAlbum[];
   /** Menciones especiales, sin puesto. */
   mentions: CollectionEntry<'tops'>['data']['menciones'];
+}
+
+/** Disco que el visitante puede elegir para su top. */
+export interface Pickable {
+  code: string;
+  title: string;
+  artist: string;
+  cover: ImageMetadata;
+  color: string;
+  ink: string;
 }
 
 /** Identificador corto para compartir por enlace. No cambia aunque cambie el orden del top. */
@@ -53,7 +65,7 @@ export async function getTop(year: string, locale: Locale): Promise<Top> {
       }
       const translation = locale === 'en' ? await getEntry('comments', id) : undefined;
       const translated = translation && hasText(translation) ? translation : undefined;
-      const color = album.data.color ?? (await coverColor(album.filePath!));
+      const color = album.data.color ?? (await coverColor(await coverFile(album.filePath!)));
 
       return {
         slug,
@@ -67,8 +79,32 @@ export async function getTop(year: string, locale: Locale): Promise<Top> {
     }),
   );
 
-  const codes = new Set(albums.map((album) => shareCode(album.slug)));
-  if (codes.size !== albums.length) throw new Error(`tops/${year}.yaml: dos álbumes comparten código. Cambia el nombre de una carpeta.`);
-
   return { year, demo: top.data.demo, albums: albums.reverse(), mentions: top.data.menciones };
+}
+
+/** Los discos del top, del #1 al último, y después las menciones que tienen portada. */
+export async function getPickables({ year, albums, mentions }: Top): Promise<Pickable[]> {
+  const folder = dirname((await getEntry('tops', year))!.filePath!);
+  const ranked = [...albums].reverse().map(({ slug, data, color, ink }) => ({
+    code: shareCode(slug),
+    title: data.titulo,
+    artist: data.artista,
+    cover: data.portada,
+    color,
+    ink,
+  }));
+  const extra = await Promise.all(
+    mentions.map(async ({ titulo, artista, portada, archivo }): Promise<Pickable[]> => {
+      if (!portada || !archivo) return [];
+      const color = await coverColor(join(folder, archivo));
+      // Sin carpeta propia, el código sale del título y el artista.
+      return [{ code: shareCode(`${titulo}|${artista}`), title: titulo, artist: artista, cover: portada, color, ink: inkFor(color) }];
+    }),
+  );
+
+  const all = [...ranked, ...extra.flat()];
+  if (new Set(all.map(({ code }) => code)).size !== all.length) {
+    throw new Error(`tops/${year}.yaml: dos discos comparten código. Revisa que no haya una mención repetida o cambia el nombre de una carpeta.`);
+  }
+  return all;
 }

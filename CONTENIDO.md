@@ -64,11 +64,12 @@ Para reordenar, mueve la línea. Un álbum que no esté en `orden` no se publica
 
 ## 4. Menciones especiales (opcional)
 
-Van en el mismo `2026.yaml`, en `menciones`, y salen en la Cara B sin número. No necesitan carpeta ni portada:
+Van en el mismo `2026.yaml`, en `menciones`, y salen en la Cara B sin número. No necesitan carpeta. La portada es opcional: una imagen cuadrada en `src/content/tops/<año>/`, que se muestra en pequeño. Con portada, el disco también se puede elegir en «Tu top 5»; si después cambias su título o artista, desaparece de los tops ya guardados o compartidos:
 
 ```yaml
 menciones:
   - titulo: "Nombre del álbum"
+    portada: ./2026/nombre-del-album.jpg
     artista: "Nombre del artista"
     pais: CL
     generos: ["Género"]
