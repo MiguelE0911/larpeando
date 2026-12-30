@@ -6,6 +6,7 @@ test-results/
 playwright-report/
 .env
 .env.*
-.claude/settings.local.json
+.claude/
 .DS_Store
 *.log
+CLAUDE.md
