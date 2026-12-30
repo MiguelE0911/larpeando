@@ -102,6 +102,22 @@ test('la estantería se llena y lleva al #1', async ({ page }) => {
   await expect(page.locator('.album.first')).toBeInViewport({ ratio: 0.5 });
 });
 
+test('todos los lomos se distinguen del fondo en ambos temas', async ({ page }) => {
+  await page.goto('/');
+  const colors = await page.locator('.spine').evaluateAll((els) => els.map((el) => getComputedStyle(el).getPropertyValue('--c').trim()));
+  const luminance = (hex: string) =>
+    [1, 3, 5]
+      .map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+      .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
+      .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i]!, 0);
+  for (const color of colors) {
+    for (const background of ['#ffffff', '#1c1c1c']) {
+      const [a, b] = [luminance(color), luminance(background)];
+      expect((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05), `${color} sobre ${background}`).toBeGreaterThan(1.3);
+    }
+  }
+});
+
 test('arrastrar por la estantería recorre el top', async ({ page }) => {
   await page.goto('/');
   const box = (await page.locator('.shelf ol').boundingBox())!;
