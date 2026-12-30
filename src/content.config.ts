@@ -28,7 +28,7 @@ const albums = defineCollection({
       lanzamiento: z.coerce.date(),
       portada: image(),
       generos: z.array(text).min(1),
-      favoritas: z.array(text).min(1),
+      favoritas: z.array(text).default([]),
       enlaces: z
         .strictObject({
           spotify: link('Spotify (de un álbum)', ['open.spotify.com'], /^\/(intl-[a-z]+\/)?album\/[A-Za-z0-9]{22}\/?$/).optional(),

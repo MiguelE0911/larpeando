@@ -2,12 +2,12 @@
 # Cómo agregar álbumes: CONTENIDO.md
 
 # true = contenido de ejemplo: muestra un aviso y evita que los buscadores lo indexen.
-demo: true
+demo: false
 
 orden:
-  - domingo-electrico
-  - brujula-rota
-  - clorofila
-  - sal-en-los-cables
-  - acta-numero-cuatro
-  - estatica-amable
+  - lucy-miro-al-mundo
+  - how-to-count-to-five
+  - a-stranger-to-you
+  - femme-fatale-vol-2
+  - el-hambre-y-las-ganas-de-comer
+  - lindo-y-bello

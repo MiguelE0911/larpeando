@@ -1,0 +1,15 @@
+---
+titulo: "lucy miró al mundo y notó que está girando"
+artista: "AKRIILA"
+lanzamiento: 2026-09-03
+portada: ./cover.jpg
+generos: ["Música latina"]
+favoritas: []
+enlaces:
+  spotify: "https://open.spotify.com/album/3VcleF9EbQ0tBFsVCWeB6Y"
+  youtube: "https://music.youtube.com/browse/MPREb_b5NOQDzIc5G"
+  appleMusic: "https://music.apple.com/us/album/6800933975"
+canciones: 14
+duracion: "43 min"
+sello: "Atlantic"
+---

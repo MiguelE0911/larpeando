@@ -40,6 +40,7 @@ Tu comentario. Puedes usar *cursiva*, **negrita** y varios párrafos.
 ```
 
 - Hace falta al menos un enlace. El de Spotify tiene que ser de un **álbum**, porque de él sale el reproductor.
+- Si aún no tienes favoritas o comentario, déjalos vacíos: esa sección no se muestra.
 - `color` es el del lomo y el disco. Si no lo pones, se calcula de la portada.
 
 ## 2. `en.md` (opcional)
@@ -62,10 +63,6 @@ Para reordenar, mueve la línea. Un álbum que no esté en `orden` no se publica
 ## 4. Comprobar
 
 `npm run dev` para verlo y `npm run build` para validarlo. Si falta un dato o un enlace es incorrecto, el build se detiene e indica el archivo.
-
-## Al poner el contenido real
-
-Los álbumes actuales son **ficticios**. Borra sus carpetas de `albums/2026/` y cambia `demo` a `false`: eso quita el aviso y permite que los buscadores indexen la web.
 
 ## Alternativa: pasar todo en un txt o md
 

@@ -1,0 +1,14 @@
+---
+titulo: "LINDO Y BELLO"
+artista: "FANTA ROSARIO"
+lanzamiento: 2026-03-07
+portada: ./cover.jpg
+generos: ["Trap"]
+favoritas: []
+enlaces:
+  spotify: "https://open.spotify.com/album/4V1T6ULF7RA8RYluBhKqO7"
+  appleMusic: "https://music.apple.com/us/album/1882820110"
+canciones: 13
+duracion: "27 min"
+sello: "Art Label"
+---

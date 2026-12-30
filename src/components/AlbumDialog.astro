@@ -63,10 +63,14 @@ const spotifyId = data.enlaces.spotify?.match(/album\/([A-Za-z0-9]{22})/)?.[1];
         )
       }
 
-      <section>
-        <h3>{t.favorites}</h3>
-        <ul class="favorites">{data.favoritas.map((song) => <li>{song}</li>)}</ul>
-      </section>
+      {
+        data.favoritas.length > 0 && (
+          <section>
+            <h3>{t.favorites}</h3>
+            <ul class="favorites">{data.favoritas.map((song) => <li>{song}</li>)}</ul>
+          </section>
+        )
+      }
 
       <section>
         <h3>{t.listen}</h3>
